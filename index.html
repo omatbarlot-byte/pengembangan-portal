@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style id="antiframe">html{visibility:hidden}</style>
+<noscript><style>html{visibility:visible!important}</style></noscript>
+<script>
+/* Anti-framing: halaman tidak boleh ditanam/ditumpuk di dalam halaman lain */
+(function(){
+  var framed=false; try{ framed = window.top !== window.self; }catch(e){ framed = true; }
+  if(!framed){ try{ var a=document.getElementById('antiframe'); if(a&&a.parentNode) a.parentNode.removeChild(a); }catch(x){ document.documentElement.style.visibility='visible'; } return; }
+  try{ window.top.location = window.self.location; }catch(e){}
+  document.addEventListener('DOMContentLoaded',function(){
+    document.documentElement.style.visibility='visible';
+    document.body.innerHTML='<div style="font-family:sans-serif;color:#fff;background:#7f1d1d;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><h2>Halaman diblokir</h2><p>Portal ujian tidak boleh dibuka di dalam halaman/aplikasi lain. Buka langsung dari alamat resmi atau ikon aplikasi.</p></div></div>';
+  });
+})();
+</script>
+<meta name="theme-color" content="#0E1830">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title> PORTAL UJIAN SMA NUGRAHA BANDUNG</title>
+<script>
+/* Polyfill ringan agar berjalan di Chrome / WebView lama (Chrome 49+) */
+(function(){
+  var P=String.prototype,A=Array.prototype,O=Object;
+  if(!P.padStart)P.padStart=function(n,c){var s=String(this);c=c===undefined?' ':String(c);n=n>>0;if(s.length>=n||!c)return s;var p='';while(p.length<n-s.length)p+=c;return p.slice(0,n-s.length)+s;};
+  if(!P.padEnd)P.padEnd=function(n,c){var s=String(this);c=c===undefined?' ':String(c);n=n>>0;if(s.length>=n||!c)return s;var p='';while(p.length<n-s.length)p+=c;return s+p.slice(0,n-s.length);};
+  if(!P.includes)P.includes=function(x,i){return this.indexOf(x,i)>-1;};
+  if(!P.startsWith)P.startsWith=function(x,i){i=i||0;return this.substr(i,x.length)===x;};
+  if(!P.endsWith)P.endsWith=function(x,l){var s=String(this);if(l===undefined||l>s.length)l=s.length;return s.substring(l-x.length,l)===x;};
+  if(!P.trimStart)P.trimStart=function(){return this.replace(/^\s+/,'');};
+  if(!P.trimEnd)P.trimEnd=function(){return this.replace(/\s+$/,'');};
+  if(!P.replaceAll)P.replaceAll=function(a,b){return a instanceof RegExp?this.replace(a,b):this.split(a).join(b);};
+  if(!A.includes)A.includes=function(x,i){var n=this.length>>>0;i=i|0;if(i<0)i=Math.max(n+i,0);for(;i<n;i++){if(this[i]===x||(x!==x&&this[i]!==this[i]))return true;}return false;};
+  if(!A.find)A.find=function(f,t){for(var i=0;i<this.length;i++)if(f.call(t,this[i],i,this))return this[i];};
+  if(!A.findIndex)A.findIndex=function(f,t){for(var i=0;i<this.length;i++)if(f.call(t,this[i],i,this))return i;return -1;};
+  if(!A.flat)A.flat=function(){return A.concat.apply([],this);};
+  if(!O.assign)O.assign=function(t){for(var i=1;i<arguments.length;i++){var s=arguments[i];if(s)for(var k in s)if(O.prototype.hasOwnProperty.call(s,k))t[k]=s[k];}return t;};
+  if(!O.entries)O.entries=function(o){return Object.keys(o).map(function(k){return[k,o[k]];});};
+  if(!O.values)O.values=function(o){return Object.keys(o).map(function(k){return o[k];});};
+  if(!O.fromEntries)O.fromEntries=function(a){var r={};for(var i=0;i<a.length;i++)r[a[i][0]]=a[i][1];return r;};
+  if(window.Promise&&!Promise.prototype['finally'])Promise.prototype['finally']=function(f){var C=this.constructor||Promise;return this.then(function(v){return C.resolve(f()).then(function(){return v;});},function(e){return C.resolve(f()).then(function(){throw e;});});};
+  if(window.NodeList&&!NodeList.prototype.forEach)NodeList.prototype.forEach=A.forEach;
+  if(window.HTMLCollection&&!HTMLCollection.prototype.forEach)HTMLCollection.prototype.forEach=A.forEach;
+  if(window.Element){
+    var E=Element.prototype;
+    if(!E.matches)E.matches=E.webkitMatchesSelector||E.msMatchesSelector||function(s){var m=(this.document||this.ownerDocument).querySelectorAll(s),i=m.length;while(--i>=0&&m.item(i)!==this){}return i>-1;};
+    if(!E.closest)E.closest=function(s){var e=this;while(e&&e.nodeType===1){if(e.matches(s))return e;e=e.parentElement;}return null;};
+    if(!E.remove)E.remove=function(){if(this.parentNode)this.parentNode.removeChild(this);};
+  }
+  if(typeof AbortController==='undefined'){window.AbortController=function(){this.signal={aborted:false};this.abort=function(){this.signal.aborted=true;};};}
+  /* deteksi flex-gap (Chrome < 84 tidak mendukung) -> aktifkan margin cadangan */
+  document.addEventListener('DOMContentLoaded',function(){
+    try{var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+      d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));document.body.appendChild(d);
+      var ok=d.scrollHeight===1;document.body.removeChild(d);if(!ok)document.documentElement.className+=' no-fgap';}catch(e){}
+  });
+})();
+</script>
+<style id="tw">*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr[title]{-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input[type=button],input[type=reset],input[type=submit]{-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]{display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{top:0px;right:0px;bottom:0px;left:0px}.right-3{right:0.75rem}.right-4{right:1rem}.top-1\/2{top:50%}.top-4{top:1rem}.z-10{z-index:10}.z-\[80\]{z-index:80}.z-\[85\]{z-index:85}.z-\[88\]{z-index:88}.z-\[90\]{z-index:90}.z-\[94\]{z-index:94}.z-\[95\]{z-index:95}.z-\[97\]{z-index:97}.z-\[99\]{z-index:99}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-2{margin-left:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-24{height:6rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-auto{height:auto}.h-full{height:100%}.min-h-screen{min-height:100vh}.\!w-auto{width:auto !important}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-24{width:6rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.min-w-0{min-width:0px}.min-w-\[12rem\]{min-width:12rem}.min-w-\[6rem\]{min-width:6rem}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-\[12rem\]{max-width:12rem}.max-w-\[14rem\]{max-width:14rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.list-decimal{list-style-type:decimal}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{grid-gap:0.25rem;gap:0.25rem}.gap-2{grid-gap:0.5rem;gap:0.5rem}.gap-3{grid-gap:0.75rem;gap:0.75rem}.gap-4{grid-gap:1rem;gap:1rem}.gap-5{grid-gap:1.25rem;gap:1.25rem}.gap-6{grid-gap:1.5rem;gap:1.5rem}.gap-x-3{grid-column-gap:0.75rem;column-gap:0.75rem}.gap-y-1\.5{grid-row-gap:0.375rem;row-gap:0.375rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-0{border-width:0px}.border-b{border-bottom-width:1px}.border-dashed{border-style:dashed}.border-amber-500\/40{border-color:rgba(245,158,11,0.4)}.border-emerald-500\/40{border-color:rgba(16,185,129,0.4)}.border-emerald-500\/60{border-color:rgba(16,185,129,0.6)}.border-indigo-500\/60{border-color:rgba(99,102,241,0.6)}.border-red-500\/40{border-color:rgba(239,68,68,0.4)}.border-red-500\/70{border-color:rgba(239,68,68,0.7)}.border-slate-600{--tw-border-opacity:1;border-color:rgba(71,85,105,var(--tw-border-opacity, 1))}.border-slate-700\/50{border-color:rgba(51,65,85,0.5)}.border-slate-700\/70{border-color:rgba(51,65,85,0.7)}.bg-\[\#0B1324\]{--tw-bg-opacity:1;background-color:rgba(11,19,36,var(--tw-bg-opacity, 1))}.bg-\[\#101A30\]\/95{background-color:rgba(16,26,48,0.95)}.bg-amber-500\/10{background-color:rgba(245,158,11,0.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,0.15)}.bg-black\/30{background-color:rgba(0,0,0,0.3)}.bg-emerald-500\/10{background-color:rgba(16,185,129,0.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,0.15)}.bg-emerald-500\/20{background-color:rgba(16,185,129,0.2)}.bg-indigo-500\/15{background-color:rgba(99,102,241,0.15)}.bg-indigo-500\/20{background-color:rgba(99,102,241,0.2)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgba(79,70,229,var(--tw-bg-opacity, 1))}.bg-red-500\/10{background-color:rgba(239,68,68,0.1)}.bg-red-500\/15{background-color:rgba(239,68,68,0.15)}.bg-red-500\/20{background-color:rgba(239,68,68,0.2)}.bg-red-950{--tw-bg-opacity:1;background-color:rgba(69,10,10,var(--tw-bg-opacity, 1))}.bg-red-950\/70{background-color:rgba(69,10,10,0.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgba(30,41,59,var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgba(15,23,42,0.5)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgba(2,6,23,var(--tw-bg-opacity, 1))}.bg-slate-950\/80{background-color:rgba(2,6,23,0.8)}.bg-white{--tw-bg-opacity:1;background-color:rgba(255,255,255,var(--tw-bg-opacity, 1))}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.\!py-2{padding-top:0.5rem !important;padding-bottom:0.5rem !important}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pl-5{padding-left:1.25rem}.pr-11{padding-right:2.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.text-amber-100{--tw-text-opacity:1;color:rgba(254,243,199,var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgba(253,230,138,var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgba(252,211,77,var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgba(209,250,229,var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgba(110,231,183,var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgba(224,231,255,var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgba(165,180,252,var(--tw-text-opacity, 1))}.text-red-100{--tw-text-opacity:1;color:rgba(254,226,226,var(--tw-text-opacity, 1))}.text-red-200{--tw-text-opacity:1;color:rgba(254,202,202,var(--tw-text-opacity, 1))}.text-red-300{--tw-text-opacity:1;color:rgba(252,165,165,var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgba(226,232,240,var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgba(203,213,225,var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgba(148,163,184,var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgba(100,116,139,var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgba(255,255,255,var(--tw-text-opacity, 1))}.accent-emerald-500{accent-color:#10b981}.accent-indigo-500{accent-color:#6366f1}.opacity-50{opacity:0.5}.opacity-90{opacity:0.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-indigo-600\/40{--tw-shadow-color:rgba(79,70,229,0.4);--tw-shadow:var(--tw-shadow-colored)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-indigo-500{--tw-ring-opacity:1;--tw-ring-color:rgba(99,102,241,var(--tw-ring-opacity, 1))}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.hover\:bg-slate-800\/60:hover{background-color:rgba(30,41,59,0.6)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgba(255,255,255,var(--tw-text-opacity, 1))}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:hidden{display:none}.sm\:w-60{width:15rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:gap-x-4{grid-column-gap:1rem;column-gap:1rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.sm\:py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:col-span-3{grid-column:span 3 / span 3}.md\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:col-span-3{grid-column:span 3 / span 3}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}}</style>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CBT Nugraha">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" onerror="void 0"></script>
+<style>
+  :root{ --ink:#0B1324; --ink2:#16213A; --indigo:#4F46E5; --green:#10B981; --red:#EF4444; }
+  html,body{height:100%}
+  body{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:var(--ink);color:#E6EBF5;overflow-x:hidden}
+  #app{min-height:100%}
+  body.in-exam{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
+  body.in-exam #app{height:100vh;height:100dvh;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  @media (max-height:500px){ body.in-exam header{padding-top:.25rem!important;padding-bottom:.25rem!important} }
+  /* latar: grid halus + pendar */
+  .bg-scene{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background:
+    radial-gradient(1000px 560px at 12% -8%,rgba(99,102,241,.22),transparent 62%),
+    radial-gradient(800px 500px at 100% 8%,rgba(20,184,166,.13),transparent 60%),
+    radial-gradient(900px 520px at 85% 115%,rgba(56,189,248,.10),transparent 60%),
+    linear-gradient(180deg,#0E1830 0%,#0B1324 55%,#09101E 100%)}
+  body.photo:not(.sky) .bg-scene{background:
+    linear-gradient(180deg,rgba(14,24,48,.50) 0%,rgba(11,19,36,.66) 55%,rgba(9,16,30,.82) 100%),
+    url('gambar_sekolah.jpg') center 30%/cover no-repeat,#0B1324}
+  body.photo:not(.sky) .bg-scene::after{display:none}
+  .bg-scene::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background-image:linear-gradient(rgba(148,163,184,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+  .glass{background:rgba(22,33,58,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.16)}
+  /* border pendar */
+  .glow{position:relative}
+  .glow::before{content:'';position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--g1,#4F46E5),transparent 45%,var(--g2,#10B981));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;transition:opacity .3s;pointer-events:none}
+  .glow:hover::before{opacity:1}
+  .tilt{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s}
+  .tilt:hover{box-shadow:0 30px 80px -20px var(--shadow,rgba(79,70,229,.5))}
+  /* tombol + ripple */
+  .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;border-radius:.85rem;padding:.8rem 1.25rem;transition:transform .15s,filter .2s,background .2s;cursor:pointer;user-select:none}
+  .btn:hover{filter:brightness(1.1)} .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
+  .btn-primary{background:var(--indigo);color:#fff;box-shadow:0 8px 28px -10px rgba(79,70,229,.8)}
+  .btn-green{background:var(--green);color:#052e22;box-shadow:0 8px 28px -10px rgba(16,185,129,.7)}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 8px 28px -10px rgba(239,68,68,.7)}
+  .btn-ghost{background:rgba(148,163,184,.12);color:#E2E8F0}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .6s linear;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .input{width:100%;background:rgba(11,19,36,.65);border:1px solid rgba(148,163,184,.25);border-radius:.8rem;padding:.75rem 1rem;color:#F1F5F9;outline:none;transition:border-color .2s,box-shadow .2s}
+  .input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.3)}
+  .input[readonly]{opacity:.7}
+  select.input option{background:#0B1324}
+  label.lbl{display:block;font-size:.8rem;font-weight:600;color:#94A3B8;margin-bottom:.35rem}
+  /* status */
+  .pulse{position:relative;display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--c,#10B981)}
+  .pulse::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:var(--c,#10B981);animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+  @keyframes ping{75%,100%{transform:scale(2.8);opacity:0}}
+  .blink-red{animation:blink 1s steps(2,start) infinite;color:#fff;background:var(--red)!important}
+  @keyframes blink{50%{opacity:.35}}
+  .blink-soft{animation:softblink 1s ease-in-out infinite}
+  @keyframes softblink{50%{opacity:.7}}
+  .shake{animation:shake .5s}
+  @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  .enter{animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes enter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .modal-in{animation:modal .25s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes modal{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+  .spin{animation:spin .8s linear infinite} @keyframes spin{to{transform:rotate(360deg)}}
+  .danger-glow{box-shadow:0 0 0 1px rgba(239,68,68,.6),0 0 60px -5px rgba(239,68,68,.55)}
+  /* tabel */
+  table.tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+  .tbl th{text-align:left;font-weight:600;color:#94A3B8;padding:.65rem .75rem;border-bottom:1px solid rgba(148,163,184,.18);white-space:nowrap}
+  .tbl td{padding:.65rem .75rem;border-bottom:1px solid rgba(148,163,184,.08);vertical-align:middle}
+  .tbl tr:hover td{background:rgba(148,163,184,.05)}
+  .badge{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .6rem;border-radius:999px;font-size:.72rem;font-weight:700}
+  .b-green{background:rgba(16,185,129,.15);color:#34D399} .b-red{background:rgba(239,68,68,.15);color:#F87171}
+  .b-slate{background:rgba(148,163,184,.15);color:#CBD5E1} .b-indigo{background:rgba(79,70,229,.2);color:#A5B4FC}
+  .noselect{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  ::-webkit-scrollbar{width:10px;height:10px} ::-webkit-scrollbar-thumb{background:#2B3A57;border-radius:8px}
+  .dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%}
+  @media (max-width:640px),(pointer:coarse){
+    .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+    .bg-scene::after{display:none}
+    .tilt:hover{box-shadow:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+  /* =================== TEMA BIRU LANGIT (default) ===================
+     Aktif jika CONFIG.THEME = 'sky'.
+     Aturan hanya berlaku di #app; modal/peringatan/lockout tetap gelap agar mencolok. */
+  body.sky{background:#D6EBFA;color:#1E3A56}
+  body.sky .bg-scene{background:
+    radial-gradient(1000px 560px at 10% -10%,rgba(255,255,255,.95),transparent 62%),
+    radial-gradient(800px 520px at 100% 0%,rgba(147,210,250,.65),transparent 60%),
+    radial-gradient(900px 520px at 85% 115%,rgba(186,230,253,.8),transparent 60%),
+    linear-gradient(180deg,#CBE6F9 0%,#E1F1FC 55%,#D3E9F8 100%)}
+  body.sky.photo .bg-scene{background:
+    linear-gradient(180deg,rgba(226,242,253,.72) 0%,rgba(214,235,250,.78) 55%,rgba(203,230,249,.86) 100%),
+    url('gambar_sekolah.jpg') center 30%/cover no-repeat,
+    linear-gradient(180deg,#CBE6F9 0%,#E1F1FC 55%,#D3E9F8 100%)}
+  body.sky .bg-scene::after{background-image:linear-gradient(rgba(37,99,235,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.06) 1px,transparent 1px)}
+  body.sky.photo .bg-scene::after{display:none}
+  body.sky #app .glass{background:rgba(255,255,255,.80);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(59,130,246,.2);box-shadow:0 10px 40px -18px rgba(30,64,120,.35)}
+  body.sky #app .glow::before{opacity:.45}
+  body.sky #app .tilt:hover{box-shadow:0 30px 70px -25px rgba(37,99,235,.45)}
+  /* teks */
+  body.sky #app .text-white,body.sky #app .hover\:text-white:hover{color:#10304F}
+  body.sky #app .text-slate-200{color:#1E3A56}
+  body.sky #app .text-slate-300{color:#2D4C6D}
+  body.sky #app .text-slate-400{color:#506C88}
+  body.sky #app .text-slate-500{color:#6A8299}
+  body.sky #app .text-indigo-300,body.sky #app .text-indigo-100{color:#4338CA}
+  body.sky #app .text-emerald-300,body.sky #app .text-emerald-100{color:#047857}
+  body.sky #app .text-red-300,body.sky #app .text-red-200,body.sky #app .text-red-100{color:#B91C1C}
+  body.sky #app .text-amber-300,body.sky #app .text-amber-200,body.sky #app .text-amber-100{color:#92400E}
+  body.sky #app .bg-indigo-600.text-white,body.sky #app .bg-indigo-600 .text-white{color:#fff}
+  body.sky #app code{color:#92400E}
+  /* permukaan */
+  body.sky #app .bg-slate-900\/50{background:rgba(255,255,255,.7)}
+  body.sky #app .hover\:bg-slate-800\/60:hover{background:rgba(219,234,254,.9)}
+  body.sky #app .bg-slate-800{background:rgba(30,64,120,.09)}
+  body.sky #app .border-slate-700\/70,body.sky #app .border-slate-700\/50,body.sky #app .border-slate-600{border-color:rgba(59,130,246,.25)}
+  body.sky #app .bg-\[\#0B1324\]{background:#EAF4FD}
+  body.sky #app .bg-\[\#101A30\]\/95{background:rgba(255,255,255,.88)}
+  body.sky #app .bg-indigo-500\/20,body.sky #app .bg-indigo-500\/15{background:rgba(79,70,229,.12)}
+  body.sky #app .bg-emerald-500\/20,body.sky #app .bg-emerald-500\/15{background:rgba(16,185,129,.14)}
+  body.sky #app .bg-amber-500\/10,body.sky #app .bg-amber-500\/15{background:rgba(245,158,11,.14)}
+  body.sky #app .bg-red-500\/10,body.sky #app .bg-red-500\/20{background:rgba(239,68,68,.1)}
+  body.sky #app .border-red-500\/40{border-color:rgba(239,68,68,.45)}
+  body.sky #app .border-amber-500\/40{border-color:rgba(217,119,6,.45)}
+  /* form */
+  body.sky #app .input{background:rgba(255,255,255,.95);border:1px solid rgba(59,130,246,.3);color:#10304F}
+  body.sky #app .input::placeholder{color:#8AA0B5}
+  body.sky #app .input:focus{border-color:#4F46E5;box-shadow:0 0 0 3px rgba(79,70,229,.2)}
+  body.sky select.input option{background:#fff;color:#10304F}
+  body.sky label.lbl{color:#46627E}
+  /* tombol & lencana */
+  body.sky #app .btn-ghost{background:rgba(30,64,120,.08);color:#1E3A56}
+  body.sky #app .btn-ghost.text-red-300{color:#B91C1C}
+  body.sky #app .b-green{background:rgba(16,185,129,.16);color:#047857}
+  body.sky #app .b-red{background:rgba(239,68,68,.14);color:#B91C1C}
+  body.sky #app .b-slate{background:rgba(71,85,105,.12);color:#475569}
+  body.sky #app .b-indigo{background:rgba(79,70,229,.14);color:#4338CA}
+  body.sky #app .blink-red{color:#fff}
+  /* tabel */
+  body.sky #app .tbl th{color:#46627E;border-bottom-color:rgba(59,130,246,.25)}
+  body.sky #app .tbl td{border-bottom-color:rgba(59,130,246,.12)}
+  body.sky #app .tbl tr:hover td{background:rgba(59,130,246,.06)}
+  body.sky ::-webkit-scrollbar-thumb{background:#9CC4E8}
+/* Cadangan untuk Chrome lama: flex-gap (Chrome < 84) */
+.no-fgap .flex,.no-fgap .inline-flex{--gp:0}
+.no-fgap .gap-1,.no-fgap .gap-x-1{--gp:.25rem}
+.no-fgap .gap-2,.no-fgap .gap-x-2{--gp:.5rem}
+.no-fgap .gap-3,.no-fgap .gap-x-3{--gp:.75rem}
+.no-fgap .gap-4,.no-fgap .gap-x-4{--gp:1rem}
+.no-fgap .gap-5,.no-fgap .gap-x-5{--gp:1.25rem}
+.no-fgap .gap-6,.no-fgap .gap-x-6{--gp:1.5rem}
+.no-fgap .btn{--gp:.5rem}.no-fgap .badge{--gp:.35rem}
+.no-fgap .flex>*+*,.no-fgap .inline-flex>*+*,.no-fgap .btn>*+*,.no-fgap .badge>*+*{margin-left:var(--gp,0)}
+.no-fgap .flex.flex-col>*+*{margin-left:0;margin-top:var(--gp,0)}
+.no-fgap .flex.flex-col.items-center>*+*{margin-left:0}
+
+</style>
+</head>
+<body>
+<div class="bg-scene"></div>
+<div id="app"></div>
+<div id="toasts" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+<div id="layer" class="fixed inset-0 z-[80] pointer-events-none"></div>
+
+<script>
+/* =====================================================================
+   KONFIGURASI
+   ===================================================================== */
+var CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbwnLCaZHbMV5FirmhaHNI9i1rDLBv8mJwhIoqTpVm8immMPvFCE9zrFEBO7mG3CjOKC/exec',            // <-- tempel URL Web App Apps Script (…/exec). Kosong = MODE DEMO (data lokal)
+  API_TIMEOUT_MS: 25000,  // batas tunggu satu permintaan ke server (ms); lewat dari ini dianggap gagal lalu diulang / disimpan untuk dikirim ulang
+  HEARTBEAT_MS: 45000,    // sinkron status ujian ke server (dijarangkan + diacak agar 500 siswa tidak serentak)
+  LOCKED_POLL_MS: 15000,  // saat terkunci: cek apakah proktor membuka kunci
+  MONITOR_MS: 10000,      // refresh monitoring admin
+  THEME: 'dark',          // 'dark' = biru malam lembut | 'sky' = biru langit terang
+  BG_PHOTO: true,         // true = tampilkan foto sekolah (gambar_sekolah.jpg) sebagai latar
+  PREFILL_EMAIL_DOMAIN: 'siswa.sch.id',  // isi otomatis kolom email Google Form (mode "Responder input") dengan nomor@domain ini. Kosongkan '' untuk mematikan
+  AWAY_GUARD: true,       // pantau siswa yang keluar dari halaman ujian (pindah aplikasi / tab / minimize / jendela lain)
+  AWAY_STRIKE_SEC: 8,     // tiap N detik berada di luar halaman ujian = +1 pelanggaran tambahan (0 = nonaktif)
+  AWAY_LOCK_SEC: 30,      // di luar halaman ujian >= N detik = ujian langsung TERKUNCI (0 = nonaktif)
+  LAYOUT_GUARD: true,     // blokir split-screen, jendela mengambang & layar tumpang tindih (overlay) selama ujian
+  SPLIT_MIN_RATIO: 0.88,  // jendela dianggap terpecah jika lebar < 88% lebar layar (zoom-aman, memakai rasio aspek)
+  SPLIT_MIN_RATIO_H: 0.55,// HP/tablet posisi tegak: tinggi < 55% tinggi layar dianggap split atas-bawah (keyboard layar masih ditoleransi)
+  AI_GUARD: true,         // pantau fokus, ekstensi/asisten AI, PiP, split-screen
+  BLOCK_MULTI_SCREEN: true, // tolak mulai ujian jika terdeteksi lebih dari satu layar (Chrome/Edge)
+  MOBILE: {
+    // iPhone/iPad (iOS): mode layar penuh sudah DIHAPUS, ujian langsung berjalan tanpa perlu dipasang.
+    FULLSCREEN: 'disarankan', // HP/tablet tanpa layar penuh: 'disarankan' = boleh lanjut | 'wajib' = harus dipasang ke Layar Utama (PWA) dulu
+    ORIENTATION: 'any'        // kunci orientasi saat ujian: 'any' | 'portrait' (tegak) | 'landscape' (mendatar) - hanya Android/Chrome
+  },
+  SUBMIT_GRACE_SEC: 90,   // waktu tambahan setelah timer habis untuk menekan KIRIM pada formulir (harus lebih kecil dari GRACE_MS di Code.gs = 120 dtk). 0 = langsung terkunci
+  WARN_MINUTES: [5, 1],   // peringatan 'segera tekan Kirim' pada sisa waktu (menit)
+  KEEP_AWAKE: true,       // cegah layar mati/redup saat ujian (Wake Lock)
+  ALLOW_MOBILE: true      // true = HP/tablet boleh ujian (tanpa layar penuh jika tidak didukung). false = wajib laptop/PC
+};
+
+</script>
+<script>
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __values = (this && this.__values) || function(o) {
+    var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
+    if (m) return m.call(o);
+    if (o && typeof o.length === "number") return {
+        next: function () {
+            if (o && i >= o.length) o = void 0;
+            return { value: o && o[i++], done: !o };
+        }
+    };
+    throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
+};
+var __read = (this && this.__read) || function (o, n) {
+    var m = typeof Symbol === "function" && o[Symbol.iterator];
+    if (!m) return o;
+    var i = m.call(o), r, ar = [], e;
+    try {
+        while ((n === void 0 || n-- > 0) && !(r = i.next()).done) ar.push(r.value);
+    }
+    catch (error) { e = { error: error }; }
+    finally {
+        try {
+            if (r && !r.done && (m = i["return"])) m.call(i);
+        }
+        finally { if (e) throw e.error; }
+    }
+    return ar;
+};
+document.body.classList.toggle('sky', CONFIG.THEME === 'sky');
+document.body.classList.toggle('photo', !!CONFIG.BG_PHOTO);
+var $ = function (s, r) {
+    if (r === void 0) { r = document; }
+    return r.querySelector(s);
+};
+var esc = function (s) { return String(s !== null && s !== void 0 ? s : '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); };
+var sleep = function (ms) { return new Promise(function (r) { return setTimeout(r, ms); }); };
+var fmtTime = function (s) { s = Math.max(0, Math.floor(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); };
+var fmtClock = function (ms) { return ms ? new Date(ms).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'; };
+var FSE = document.documentElement;
+var IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
+var FS_OK = !IS_IOS && !!(FSE.requestFullscreen || FSE.webkitRequestFullscreen);
+var MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
+var inFS = function () { return !!(document.fullscreenElement || document.webkitFullscreenElement); };
+var reqFS = function () { return new Promise(function (res, rej) {
+    var f;
+    try {
+        f = FSE.requestFullscreen || FSE.webkitRequestFullscreen;
+    }
+    catch (e) { }
+    if (!f)
+        return rej(new Error('nofs'));
+    var r;
+    try {
+        r = f.call(FSE, { navigationUI: 'hide' });
+    }
+    catch (e) {
+        return rej(e);
+    }
+    var t0 = Date.now(), chk = function () { return inFS() ? res() : (Date.now() - t0 > 1000 ? rej(new Error('nofs-denied')) : setTimeout(chk, 50)); };
+    if (r && r.then)
+        r.then(function () { return setTimeout(chk, 0); }, rej);
+    else
+        setTimeout(chk, 60);
+}); };
+var exitFS = function () { try {
+    var f = document.exitFullscreen || document.webkitExitFullscreen;
+    var r = f && f.call(document);
+    return r && r.catch ? r : Promise.resolve();
+}
+catch (e) {
+    return Promise.resolve();
+} };
+var isStandalone = function () { try {
+    return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+}
+catch (e) {
+    return false;
+} };
+var fsPolicy = function () { return (IS_IOS ? 'disarankan' : (CONFIG.MOBILE.FULLSCREEN || 'disarankan')); };
+function iosEnv() {
+    if (!IS_IOS)
+        return '';
+    var ua = navigator.userAgent;
+    if (isStandalone())
+        return 'standalone';
+    if (/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//i.test(ua))
+        return 'other';
+    if (!/Safari\//i.test(ua))
+        return 'inapp';
+    return 'safari';
+}
+function copyPortalLink() {
+    var url = location.href.split('#')[0];
+    var done = function () { return toast('Link portal disalin. Tempel di bilah alamat Safari.', 'ok', 4000); };
+    try {
+        if (navigator.clipboard && navigator.clipboard.writeText)
+            return navigator.clipboard.writeText(url).then(done, function () { return toast(url, 'info', 9000); });
+    }
+    catch (e) { }
+    try {
+        var t = document.createElement('textarea');
+        t.value = url;
+        t.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        t.remove();
+        done();
+    }
+    catch (e) {
+        toast(url, 'info', 9000);
+    }
+}
+function iosNote() {
+    var e = iosEnv();
+    if (e === 'inapp')
+        return '<div class="mt-3 rounded-lg bg-amber-500/15 p-3 text-xs text-amber-100">Anda membuka halaman ini dari <b>dalam aplikasi lain</b> (misalnya WhatsApp atau Instagram), sehingga tidak bisa dipasang. Tekan <b>Salin link portal</b>, lalu buka di <b>Safari</b>.</div>';
+    if (e === 'other')
+        return '<div class="mt-3 rounded-lg bg-amber-500/15 p-3 text-xs text-amber-100">Anda memakai peramban selain Safari. Paling mudah: salin link portal lalu buka di <b>Safari</b>, kemudian ikuti langkah berikut.</div>';
+    return '';
+}
+function lockOrientation() { var o = CONFIG.MOBILE && CONFIG.MOBILE.ORIENTATION; if (MOBILE && o && o !== 'any' && screen.orientation && screen.orientation.lock)
+    screen.orientation.lock(o).catch(function () { }); }
+var wakeLock = null;
+function keepAwake(on) {
+    return __awaiter(this, void 0, void 0, function () {
+        var e_1;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    _a.trys.push([0, 6, , 7]);
+                    if (!on) return [3, 3];
+                    if (!(navigator.wakeLock && !wakeLock)) return [3, 2];
+                    return [4, navigator.wakeLock.request('screen')];
+                case 1:
+                    wakeLock = _a.sent();
+                    wakeLock.addEventListener('release', function () { wakeLock = null; });
+                    _a.label = 2;
+                case 2: return [3, 5];
+                case 3:
+                    if (!wakeLock) return [3, 5];
+                    return [4, wakeLock.release()];
+                case 4:
+                    _a.sent();
+                    wakeLock = null;
+                    _a.label = 5;
+                case 5: return [3, 7];
+                case 6:
+                    e_1 = _a.sent();
+                    wakeLock = null;
+                    return [3, 7];
+                case 7: return [2];
+            }
+        });
+    });
+}
+var installEvt = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; var b = document.getElementById('pwa'); if (b)
+    b.classList.remove('hidden'); });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
+    navigator.serviceWorker.register('sw.js').catch(function () { });
+var icons = function () { return window.lucide && lucide.createIcons(); };
+var ic = function (n, c) {
+    if (c === void 0) { c = 'w-4 h-4'; }
+    return "<i data-lucide=\"".concat(n, "\" class=\"").concat(c, "\"></i>");
+};
+document.addEventListener('click', function (e) {
+    var b = e.target.closest('.btn');
+    if (!b || b.disabled)
+        return;
+    var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.cssText = "width:".concat(d, "px;height:").concat(d, "px;left:").concat(e.clientX - r.left - d / 2, "px;top:").concat(e.clientY - r.top - d / 2, "px");
+    b.appendChild(s);
+    setTimeout(function () { return s.remove(); }, 650);
+});
+function toast(msg, type, ms) {
+    if (type === void 0) { type = 'info'; }
+    if (ms === void 0) { ms = 3500; }
+    var c = { info: 'border-indigo-500/60 text-indigo-100', ok: 'border-emerald-500/60 text-emerald-100', err: 'border-red-500/70 text-red-100' }[type];
+    var i = { info: 'info', ok: 'check-circle-2', err: 'alert-triangle' }[type];
+    var el = document.createElement('div');
+    el.className = "glass enter pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 text-sm max-w-sm shadow-2xl ".concat(c);
+    el.innerHTML = "".concat(ic(i, 'w-5 h-5 shrink-0 mt-0.5'), "<div>").concat(esc(msg), "</div>");
+    $('#toasts').appendChild(el);
+    icons();
+    setTimeout(function () { return el.remove(); }, ms);
+}
+function modal(_a) {
+    var title = _a.title, body = _a.body, _b = _a.icon, icon = _b === void 0 ? 'info' : _b, _c = _a.tone, tone = _c === void 0 ? 'indigo' : _c, _d = _a.actions, actions = _d === void 0 ? [] : _d, _e = _a.danger, danger = _e === void 0 ? false : _e;
+    var ov = document.createElement('div');
+    ov.className = 'fixed inset-0 z-[85] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm pointer-events-auto';
+    var col = { indigo: 'text-indigo-300 bg-indigo-500/15', red: 'text-red-300 bg-red-500/15', green: 'text-emerald-300 bg-emerald-500/15' }[tone];
+    ov.innerHTML = "<div class=\"glass glow modal-in w-full max-w-md rounded-2xl p-6 ".concat(danger ? 'danger-glow shake' : '', "\" style=\"").concat(danger ? '--g1:#EF4444;--g2:#EF4444' : '', "\">\n    <div class=\"flex items-start gap-4\"><div class=\"grid h-12 w-12 shrink-0 place-items-center rounded-xl ").concat(col, "\">").concat(ic(icon, 'w-6 h-6'), "</div>\n    <div class=\"min-w-0\"><h3 class=\"text-lg font-bold text-white\">").concat(esc(title), "</h3><div class=\"mt-1 text-sm leading-relaxed text-slate-300\">").concat(body, "</div></div></div>\n    <div class=\"mt-6 flex flex-wrap justify-end gap-2\" data-acts></div></div>");
+    var close = function () { return ov.remove(); };
+    actions.forEach(function (a) {
+        var b = document.createElement('button');
+        b.className = 'btn ' + (a.cls || 'btn-ghost');
+        b.textContent = a.label;
+        b.onclick = function () { if (a.fn)
+            a.fn(); close(); };
+        $('[data-acts]', ov).appendChild(b);
+    });
+    ($('#layer')).appendChild(ov);
+    icons();
+    return close;
+}
+var S = { view: 'gate', token: null, user: null, role: null, schools: [], exams: [], online: true };
+var timers = [];
+var clearTimers = function () { while (timers.length)
+    clearInterval(timers.pop()); };
+var RETRY_OK = { getSchools: 3, loginSiswa: 3, loginAdmin: 3, getExams: 3, startExam: 4, heartbeat: 2, finishExam: 3, getMonitor: 1 };
+var busyToastAt = 0;
+function fetchT(url, opts, ms) {
+    return new Promise(function (resolve, reject) {
+        var done = false, ctl = null;
+        try {
+            if (typeof AbortSignal !== 'undefined') {
+                ctl = new AbortController();
+                if (ctl.signal instanceof AbortSignal)
+                    opts.signal = ctl.signal;
+                else
+                    ctl = null;
+            }
+        }
+        catch (e) {
+            ctl = null;
+        }
+        var t = setTimeout(function () { if (done)
+            return; done = true; try {
+            ctl && ctl.abort && ctl.abort();
+        }
+        catch (e) { } reject(Object.assign(new Error('timeout'), { name: 'AbortError' })); }, ms);
+        fetch(url, opts).then(function (res) { return res.text().then(function (txt) { if (!done) {
+            done = true;
+            clearTimeout(t);
+            resolve(txt);
+        } }, function (e) { if (!done) {
+            done = true;
+            clearTimeout(t);
+            reject(e);
+        } }); }, function (e) { if (!done) {
+            done = true;
+            clearTimeout(t);
+            reject(e);
+        } });
+    });
+}
+var probeAt = 0, probeMsg = '';
+function netDiag() {
+    return __awaiter(this, void 0, void 0, function () {
+        var reach, e_2;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    if (probeMsg && Date.now() - probeAt < 30000)
+                        return [2, probeMsg];
+                    reach = false;
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 3, , 4]);
+                    return [4, fetchT(CONFIG.API_URL, { method: 'GET', mode: 'no-cors', cache: 'no-store' }, 7000)];
+                case 2:
+                    _a.sent();
+                    reach = true;
+                    return [3, 4];
+                case 3:
+                    e_2 = _a.sent();
+                    return [3, 4];
+                case 4:
+                    probeAt = Date.now();
+                    probeMsg = reach
+                        ? 'Server terjangkau tetapi balasannya DIBLOKIR peramban (CORS). Admin: deploy ulang Web App Apps Script dengan akses “Siapa saja (Anyone)”, lalu tempel URL /exec terbaru di CONFIG.'
+                        : (navigator.onLine === false ? 'Tidak ada koneksi internet. Periksa Wi-Fi / data seluler Anda.' : 'Server tidak terjangkau. Koneksi lambat, atau jaringan/DNS (mis. Wi-Fi sekolah) memblokir script.google.com. Coba pindah ke data seluler.');
+                    return [2, probeMsg];
+            }
+        });
+    });
+}
+function api(action_1) {
+    return __awaiter(this, arguments, void 0, function (action, payload, opt) {
+        var maxTry, quiet, tmo, lastErr, lastTransient, i, txt, data, e_3, transient, net, msg, _a, _b;
+        if (payload === void 0) { payload = {}; }
+        if (opt === void 0) { opt = {}; }
+        return __generator(this, function (_c) {
+            switch (_c.label) {
+                case 0:
+                    if (!CONFIG.API_URL)
+                        return [2, mockApi(action, payload)];
+                    maxTry = (RETRY_OK[action] || 0) + 1, quiet = !!opt.quiet, tmo = +CONFIG.API_TIMEOUT_MS || 25000;
+                    lastTransient = false;
+                    i = 0;
+                    _c.label = 1;
+                case 1:
+                    if (!(i < maxTry)) return [3, 7];
+                    _c.label = 2;
+                case 2:
+                    _c.trys.push([2, 4, , 6]);
+                    return [4, fetchT(CONFIG.API_URL, {
+                            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify(__assign({ action: action, token: S.token }, payload))
+                        }, (action === 'heartbeat' || action === 'logViolation') ? Math.min(tmo, 15000) : tmo)];
+                case 3:
+                    txt = _c.sent();
+                    data = void 0;
+                    try {
+                        data = JSON.parse(txt);
+                    }
+                    catch (e) {
+                        throw Object.assign(new Error('Server sedang sibuk.'), { retry: true });
+                    }
+                    if (!data.ok) {
+                        if (!quiet && /login ulang|Token tidak ada/i.test(data.error || ''))
+                            forceLogout('Sesi login berakhir.');
+                        throw new Error(data.error || 'Terjadi kesalahan.');
+                    }
+                    if (data.gurus)
+                        S.gurus = data.gurus;
+                    return [2, data];
+                case 4:
+                    e_3 = _c.sent();
+                    lastErr = e_3;
+                    transient = e_3.retry || e_3.name === 'AbortError' || e_3 instanceof TypeError || /sibuk|timeout|too many|terlalu banyak.*server|Service invoked|Spreadsheets/i.test(e_3.message || '');
+                    lastTransient = !!transient;
+                    if (!transient || i === maxTry - 1)
+                        return [3, 7];
+                    if (!quiet && action !== 'heartbeat' && Date.now() - busyToastAt > 6000) {
+                        busyToastAt = Date.now();
+                        toast('Server sedang padat, mencoba lagi…', 'info', 3000);
+                    }
+                    return [4, sleep(Math.min(9000, 700 * Math.pow(2, i)) + Math.random() * 900)];
+                case 5:
+                    _c.sent();
+                    return [3, 6];
+                case 6:
+                    i++;
+                    return [3, 1];
+                case 7:
+                    if (!lastTransient) return [3, 13];
+                    net = lastErr && (lastErr.name === 'AbortError' || lastErr instanceof TypeError);
+                    if (!net) return [3, 11];
+                    if (!(action === 'heartbeat')) return [3, 8];
+                    _b = 'Koneksi ke server terputus.';
+                    return [3, 10];
+                case 8: return [4, netDiag()];
+                case 9:
+                    _b = _c.sent();
+                    _c.label = 10;
+                case 10:
+                    _a = (_b);
+                    return [3, 12];
+                case 11:
+                    _a = lastErr.message;
+                    _c.label = 12;
+                case 12:
+                    msg = _a;
+                    throw Object.assign(new Error(msg), { net: true });
+                case 13: throw lastErr;
+            }
+        });
+    });
+}
+var OB_KEY = 'cbt_outbox_v1';
+function outboxList() { try {
+    return JSON.parse(localStorage.getItem(OB_KEY) || '[]') || [];
+}
+catch (e) {
+    return [];
+} }
+function outboxSave(a) { try {
+    if (a.length)
+        localStorage.setItem(OB_KEY, JSON.stringify(a.slice(-200)));
+    else
+        localStorage.removeItem(OB_KEY);
+}
+catch (e) { } }
+function outboxAdd(action, payload) {
+    var a = outboxList();
+    a.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), action: action, payload: payload, token: S.token, ts: Date.now() });
+    outboxSave(a);
+}
+var obBusy = false;
+function flushOutbox() {
+    return __awaiter(this, void 0, void 0, function () {
+        var a, _loop_1, state_1, st;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    if (obBusy || !CONFIG.API_URL)
+                        return [2];
+                    obBusy = true;
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, , 5, 6]);
+                    a = outboxList();
+                    _loop_1 = function () {
+                        var it, r, e_4;
+                        return __generator(this, function (_b) {
+                            switch (_b.label) {
+                                case 0:
+                                    it = a[0];
+                                    _b.label = 1;
+                                case 1:
+                                    _b.trys.push([1, 3, , 4]);
+                                    return [4, api(it.action, Object.assign({}, it.payload, { token: it.token }), { quiet: true })];
+                                case 2:
+                                    r = _b.sent();
+                                    outboxSave(outboxList().filter(function (x) { return x.id !== it.id; }));
+                                    if (it.action === 'logViolation' && X && X.sid === it.payload.sessionId && r && r.session)
+                                        applySession(r.session, false);
+                                    return [3, 4];
+                                case 3:
+                                    e_4 = _b.sent();
+                                    if (e_4 && e_4.net)
+                                        return [2, "break"];
+                                    outboxSave(outboxList().filter(function (x) { return x.id !== it.id; }));
+                                    return [3, 4];
+                                case 4:
+                                    a = outboxList();
+                                    return [2];
+                            }
+                        });
+                    };
+                    _a.label = 2;
+                case 2:
+                    if (!a.length) return [3, 4];
+                    return [5, _loop_1()];
+                case 3:
+                    state_1 = _a.sent();
+                    if (state_1 === "break")
+                        return [3, 4];
+                    return [3, 2];
+                case 4:
+                    st = $('#outstat');
+                    if (st)
+                        st.textContent = outboxList().length ? 'Menunggu koneksi… data akan dikirim otomatis.' : 'Terkirim ✓ Data ujian Anda sudah diterima server.';
+                    return [3, 6];
+                case 5:
+                    obBusy = false;
+                    return [7];
+                case 6: return [2];
+            }
+        });
+    });
+}
+function saveAuth() { sessionStorage.setItem('cbt_auth', JSON.stringify({ token: S.token, user: S.user, role: S.role })); }
+function logout(silent) {
+    cleanupExam();
+    clearTimers();
+    sessionStorage.clear();
+    S.token = S.user = S.role = null;
+    document.body.classList.remove('in-exam');
+    if (inFS())
+        exitFS().catch(function () { });
+    $('#layer').innerHTML = '';
+    go('gate');
+    if (!silent)
+        toast('Anda telah keluar.', 'ok');
+}
+function forceLogout(msg) { logout(true); toast(msg, 'err'); }
+var app = $('#app');
+function go(view) { clearTimers(); S.view = view; ({ gate: viewGate, siswaLogin: viewSiswaLogin, adminLogin: viewAdminLogin, siswaDash: viewSiswaDash, admin: viewAdmin })[view](); icons(); }
+function brand(sub) {
+    if (sub === void 0) { sub = ''; }
+    return "<div class=\"flex items-center gap-3\"><div class=\"grid h-11 w-11 place-items-center rounded-xl bg-indigo-600 shadow-lg shadow-indigo-600/40\">".concat(ic('shield-check', 'w-6 h-6 text-white'), "</div>\n  <div><div class=\"text-base font-extrabold leading-tight tracking-tight text-white\">SMA NUGRAHA BANDUNG</div><div class=\"text-xs font-semibold text-slate-400\">SMA NUGRAHA BANDUNG").concat(sub ? ' · ' + sub : '', "</div></div></div>");
+}
+function demoBanner() { return CONFIG.API_URL ? '' : "<div class=\"mx-auto mb-4 max-w-md rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-xs text-amber-200\">MODE DEMO \u2014 data lokal. Siswa: <b>1001</b> / <b>123456</b> \u00B7 Admin: <b>admin</b> / <b>admin</b>. Isi <code>CONFIG.API_URL</code> untuk terhubung ke Google Sheets.</div>"; }
+function viewGate() {
+    document.body.classList.remove('in-exam');
+    app.innerHTML = "<div class=\"mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-5 py-10\">\n    <div class=\"enter mb-10 flex flex-col items-center text-center\">\n      <img src=\"logo.png\" alt=\"Logo SMA NUGRAHA BANDUNG\" class=\"block mx-auto w-40 sm:w-60 h-auto\">\n      <h1 class=\"mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl\">SMA NUGRAHA BANDUNG</h1>\n      <p class=\"mt-1 text-lg font-semibold text-indigo-300\"> </p>\n      <p class=\"mt-3 max-w-md text-sm text-slate-400\">Pilih portal untuk masuk. Ujian diawasi sistem".concat(IS_IOS ? '.' : ' dan berjalan dalam mode layar penuh.', "</p>\n    </div>\n    ").concat(demoBanner(), "\n    <div class=\"grid gap-6 sm:grid-cols-2\" style=\"perspective:1000px\">\n      <button data-go=\"siswaLogin\" class=\"glass glow tilt group rounded-3xl p-8 text-left\" style=\"--shadow:rgba(79,70,229,.5)\">\n        <div class=\"mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-indigo-500/20 text-indigo-300 transition group-hover:scale-110\">").concat(ic('graduation-cap', 'w-7 h-7'), "</div>\n        <h2 class=\"text-2xl font-bold text-white\">Portal Siswa</h2>\n        <p class=\"mt-2 text-sm text-slate-400\">Masuk dengan nomor peserta untuk mengerjakan ujian.</p>\n        <div class=\"mt-6 flex items-center gap-2 text-sm font-semibold text-indigo-300\">Masuk sebagai siswa ").concat(ic('arrow-right', 'w-4 h-4 transition group-hover:translate-x-1'), "</div>\n      </button>\n      <button data-go=\"adminLogin\" class=\"glass glow tilt group rounded-3xl p-8 text-left\" style=\"--g1:#10B981;--g2:#4F46E5;--shadow:rgba(16,185,129,.4)\">\n        <div class=\"mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-emerald-500/20 text-emerald-300 transition group-hover:scale-110\">").concat(ic('layout-dashboard', 'w-7 h-7'), "</div>\n        <h2 class=\"text-2xl font-bold text-white\">Portal Guru / Admin</h2>\n        <p class=\"mt-2 text-sm text-slate-400\">Atur ujian, pantau peserta, dan buka kunci secara langsung.</p>\n        <div class=\"mt-6 flex items-center gap-2 text-sm font-semibold text-emerald-300\">Masuk sebagai guru ").concat(ic('arrow-right', 'w-4 h-4 transition group-hover:translate-x-1'), "</div>\n      </button>\n    </div></div>");
+    app.querySelectorAll('[data-go]').forEach(function (b) { return b.onclick = function () { return go(b.dataset.go); }; });
+    app.querySelectorAll('.tilt').forEach(function (el) {
+        el.onmousemove = function (e) { var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = "rotateY(".concat(x * 10, "deg) rotateX(").concat(-y * 10, "deg) translateZ(6px)"); };
+        el.onmouseleave = function () { return el.style.transform = ''; };
+    });
+}
+function loginShell(title, sub, inner) {
+    return "<div class=\"mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-10\">\n    <button id=\"back\" class=\"mb-6 flex w-fit items-center gap-2 text-sm text-slate-400 hover:text-white\">".concat(ic('arrow-left', 'w-4 h-4'), " Kembali</button>\n    ").concat(demoBanner(), "\n    <div class=\"glass glow enter rounded-3xl p-7\">\n      <div class=\"mb-6\">").concat(brand(), "</div>\n      <h2 class=\"text-xl font-bold text-white\">").concat(title, "</h2><p class=\"mb-5 mt-1 text-sm text-slate-400\">").concat(sub, "</p>\n      <div id=\"err\" class=\"mb-4 hidden items-start gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200\"></div>\n      ").concat(inner, "</div></div>");
+}
+function setErr(m) { var e = $('#err'); if (!e)
+    return; e.classList.toggle('hidden', !m); e.classList.toggle('flex', !!m); e.innerHTML = m ? ic('alert-circle', 'w-4 h-4 mt-0.5 shrink-0') + "<span>".concat(esc(m), "</span>") : ''; icons(); }
+function busy(btn, on, label) { btn.disabled = on; btn.innerHTML = on ? "".concat(ic('loader-2', 'w-4 h-4 spin'), " Memeriksa\u2026") : label; icons(); }
+var pwField = function (id) { return "<div class=\"relative\"><input id=\"".concat(id, "\" type=\"password\" class=\"input pr-11\" autocomplete=\"current-password\" placeholder=\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\"><button type=\"button\" data-eye=\"").concat(id, "\" class=\"absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white\">").concat(ic('eye', 'w-4 h-4'), "</button></div>"); };
+function bindEye() { app.querySelectorAll('[data-eye]').forEach(function (b) { return b.onclick = function () { var i = $('#' + b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; }; }); }
+function schoolAsText() { var el = $('#school'); if (el && el.tagName === 'SELECT')
+    el.outerHTML = '<input id="school" class="input" placeholder="Ketik nama sekolah persis seperti di sheet">'; }
+function viewSiswaLogin() {
+    return __awaiter(this, void 0, void 0, function () {
+        var sc, c, r, e_5;
+        var _this = this;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    app.innerHTML = loginShell('Login Siswa', 'Pilih sekolah lalu masukkan nomor peserta dan password.', "\n    <form id=\"f\" class=\"space-y-4\">\n      <div><label class=\"lbl\">Nama sekolah</label><select id=\"school\" class=\"input\"><option>Memuat daftar sekolah\u2026</option></select></div>\n      <div><label class=\"lbl\">Nomor peserta</label><input id=\"nomor\" class=\"input\" inputmode=\"numeric\" autocomplete=\"username\" placeholder=\"mis. 1001\"></div>\n      <div><label class=\"lbl\">Password</label>".concat(pwField('pass'), "</div>\n      <button class=\"btn btn-primary w-full\" id=\"go\">Masuk</button></form>"));
+                    $('#back').onclick = function () { return go('gate'); };
+                    bindEye();
+                    icons();
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 4, , 5]);
+                    sc = null;
+                    try {
+                        c = JSON.parse(localStorage.getItem('cbt_schools') || 'null');
+                        if (c && Date.now() - c.t < 600000 && c.l.length)
+                            sc = c.l;
+                    }
+                    catch (e) { }
+                    if (!!sc) return [3, 3];
+                    return [4, api('getSchools')];
+                case 2:
+                    sc = (_a.sent()).schools;
+                    try {
+                        localStorage.setItem('cbt_schools', JSON.stringify({ t: Date.now(), l: sc }));
+                    }
+                    catch (e) { }
+                    _a.label = 3;
+                case 3:
+                    r = { schools: sc };
+                    S.schools = r.schools;
+                    if (r.schools.length)
+                        $('#school').innerHTML = '<option value="">— Pilih sekolah —</option>' + r.schools.map(function (s) { return "<option>".concat(esc(s), "</option>"); }).join('');
+                    else {
+                        schoolAsText();
+                        setErr('Daftar sekolah kosong. Ketik nama sekolah persis seperti di sheet "Siswa". Admin: periksa sheet Siswa (buka alamat /exec?debug=1 untuk diagnosa).');
+                    }
+                    return [3, 5];
+                case 4:
+                    e_5 = _a.sent();
+                    schoolAsText();
+                    setErr('Daftar sekolah gagal dimuat (' + e_5.message + '). Ketik nama sekolah secara manual, atau muat ulang halaman.');
+                    return [3, 5];
+                case 5:
+                    $('#f').onsubmit = function (ev) { return __awaiter(_this, void 0, void 0, function () {
+                        var btn, r, e_6;
+                        return __generator(this, function (_a) {
+                            switch (_a.label) {
+                                case 0:
+                                    ev.preventDefault();
+                                    setErr('');
+                                    btn = $('#go');
+                                    busy(btn, true);
+                                    _a.label = 1;
+                                case 1:
+                                    _a.trys.push([1, 3, , 4]);
+                                    return [4, api('loginSiswa', { school: $('#school').value, nomor: $('#nomor').value.trim(), password: $('#pass').value })];
+                                case 2:
+                                    r = _a.sent();
+                                    S.token = r.token;
+                                    S.user = r.user;
+                                    S.role = 'siswa';
+                                    S.exams = r.exams;
+                                    S.examsAt = Date.now();
+                                    saveAuth();
+                                    go('siswaDash');
+                                    return [3, 4];
+                                case 3:
+                                    e_6 = _a.sent();
+                                    setErr(e_6.message);
+                                    busy(btn, false, 'Masuk');
+                                    return [3, 4];
+                                case 4: return [2];
+                            }
+                        });
+                    }); };
+                    return [2];
+            }
+        });
+    });
+}
+function viewAdminLogin() {
+    var _this = this;
+    app.innerHTML = loginShell('Login Guru / Admin', 'Masuk dengan username atau NIP.', "\n    <form id=\"f\" class=\"space-y-4\">\n      <div><label class=\"lbl\">Username / NIP</label><input id=\"user\" class=\"input\" autocomplete=\"username\"></div>\n      <div><label class=\"lbl\">Password</label>".concat(pwField('pass'), "</div>\n      <button class=\"btn btn-green w-full\" id=\"go\">Masuk</button></form>"));
+    $('#back').onclick = function () { return go('gate'); };
+    bindEye();
+    icons();
+    $('#f').onsubmit = function (ev) { return __awaiter(_this, void 0, void 0, function () {
+        var btn, r, e_7;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    ev.preventDefault();
+                    setErr('');
+                    btn = $('#go');
+                    busy(btn, true);
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 3, , 4]);
+                    return [4, api('loginAdmin', { username: $('#user').value.trim(), password: $('#pass').value })];
+                case 2:
+                    r = _a.sent();
+                    S.token = r.token;
+                    S.user = r.user;
+                    S.role = 'admin';
+                    S.exams = r.exams;
+                    S.schools = r.schools || [];
+                    S.gurus = r.gurus || [];
+                    saveAuth();
+                    go('admin');
+                    return [3, 4];
+                case 3:
+                    e_7 = _a.sent();
+                    setErr(e_7.message);
+                    busy(btn, false, 'Masuk');
+                    return [3, 4];
+                case 4: return [2];
+            }
+        });
+    }); };
+}
+var RULES = [
+    IS_IOS ? 'Selama ujian, tetap di halaman ini. Berpindah aplikasi atau menutup halaman dihitung sebagai pelanggaran.' : 'Ujian berjalan dalam mode layar penuh. Keluar dari layar penuh dihitung sebagai pelanggaran.',
+    'Berpindah tab, membuka aplikasi lain, atau meminimalkan jendela dihitung sebagai pelanggaran. Soal langsung disembunyikan selama Anda di luar halaman ujian.' + (CONFIG.AWAY_GUARD && CONFIG.AWAY_STRIKE_SEC > 0 ? ' Setiap ' + CONFIG.AWAY_STRIKE_SEC + ' detik di luar halaman menambah 1 pelanggaran' : '') + (CONFIG.AWAY_GUARD && CONFIG.AWAY_LOCK_SEC > 0 ? ', dan lebih dari ' + CONFIG.AWAY_LOCK_SEC + ' detik membuat ujian langsung terkunci.' : '.'),
+    'Klik kanan, salin, tempel, F12, dan pintasan keyboard tertentu dinonaktifkan.',
+    'Jika ujian terkunci karena melebihi batas pelanggaran, kunci dibuka otomatis: kunci ke-1 setelah 5 menit, ke-2 setelah 10 menit, ke-3 setelah 20 menit, ke-4 setelah 30 menit. Waktu ujian tetap berjalan selama terkunci.',
+    'Split-screen, jendela mengambang (pop-up view / slide over), dan layar yang ditumpuki aplikasi atau panel lain dilarang. Soal langsung disembunyikan dan dicatat sebagai pelanggaran sampai tampilan kembali penuh.',
+    'Dilarang membuka Google Gemini, ChatGPT, Copilot, atau AI lain di tab, aplikasi, panel samping, maupun perangkat lain. Perpindahan fokus dan aplikasi AI yang terdeteksi dicatat sebagai pelanggaran.',
+    'Jika pelanggaran mencapai batas, ujian terkunci otomatis dan hanya proktor yang dapat membukanya.',
+    'Pelanggaran tersimpan di server. Memuat ulang halaman tidak mereset hitungan.',
+    'Setelah selesai, tekan Kirim pada formulir, lalu tekan Selesai Ujian.',
+    "Formulir tidak dapat dikirim otomatis oleh sistem. Saat waktu habis Anda diberi ".concat(CONFIG.SUBMIT_GRACE_SEC, " detik untuk menekan Kirim, setelah itu layar terkunci. Tekan Kirim sebelum waktu habis.")
+];
+function viewSiswaDash() {
+    return __awaiter(this, void 0, void 0, function () {
+        var u;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    document.body.classList.remove('in-exam');
+                    u = S.user;
+                    app.innerHTML = "<div class=\"mx-auto min-h-screen max-w-4xl px-5 py-8\">\n    <header class=\"mb-8 flex items-center justify-between\">".concat(brand('Siswa'), "<button id=\"out\" class=\"btn btn-ghost text-sm\">").concat(ic('log-out', 'w-4 h-4'), " Keluar</button></header>\n    <section class=\"glass glow enter mb-6 flex flex-wrap items-center gap-5 rounded-3xl p-6\">\n      <div class=\"grid h-16 w-16 place-items-center rounded-2xl bg-indigo-600 text-2xl font-extrabold text-white\">").concat(esc(u.nama.charAt(0)), "</div>\n      <div class=\"min-w-0 flex-1\"><div class=\"text-xl font-bold text-white\">").concat(esc(u.nama), "</div>\n        <div class=\"mt-1 flex flex-wrap gap-2 text-xs\"><span class=\"badge b-indigo\">").concat(ic('hash', 'w-3 h-3'), " ").concat(esc(u.nomor), "</span><span class=\"badge b-slate\">").concat(ic('users', 'w-3 h-3'), " ").concat(esc(u.kelas), "</span><span class=\"badge b-slate\">").concat(ic('school', 'w-3 h-3'), " ").concat(esc(u.school), "</span></div></div>\n      <div class=\"flex items-center gap-2 text-xs text-slate-400\" id=\"net\"><span class=\"pulse\"></span> Terhubung</div>\n    </section>\n    ").concat(mobilePanel(), "\n    <div class=\"grid gap-6 md:grid-cols-5\">\n      <section class=\"glass rounded-3xl p-6 md:col-span-3\"><div class=\"mb-4 flex items-center justify-between\"><h3 class=\"font-bold text-white\">Ujian tersedia</h3><button id=\"refresh\" class=\"btn btn-ghost px-3 py-1.5 text-xs\">").concat(ic('refresh-cw', 'w-3.5 h-3.5'), " Perbarui</button></div>\n        <div id=\"exams\" class=\"space-y-3\"></div>\n        <label class=\"mt-5 flex cursor-pointer items-start gap-3 text-sm text-slate-300\"><input id=\"agree\" type=\"checkbox\" class=\"mt-1 h-4 w-4 accent-indigo-500\"> Saya sudah membaca aturan dan siap mengerjakan ujian dengan jujur.</label>\n        <button id=\"start\" class=\"btn btn-green mt-4 w-full\" disabled>").concat(ic('play', 'w-4 h-4'), " Mulai Ujian</button></section>\n      <section class=\"glass rounded-3xl p-6 md:col-span-2\"><h3 class=\"mb-3 font-bold text-white\">Aturan ujian</h3>\n        <ol class=\"space-y-3 text-sm text-slate-300\">").concat(RULES.map(function (r, i) { return "<li class=\"flex gap-3\"><span class=\"grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-500/20 text-xs font-bold text-indigo-300\">".concat(i + 1, "</span><span>").concat(r, "</span></li>"); }).join(''), "</ol></section>\n    </div></div>");
+                    $('#out').onclick = function () { return logout(); };
+                    $('#refresh').onclick = loadStudentExams;
+                    $('#agree').onchange = syncStart;
+                    $('#start').onclick = function () { return beginExam(S.pick); };
+                    bindInstall();
+                    S.pick = null;
+                    return [4, loadStudentExams(false)];
+                case 1:
+                    _a.sent();
+                    icons();
+                    return [2];
+            }
+        });
+    });
+}
+function installSteps() {
+    return IS_IOS
+        ? ['Buka halaman ini di <b>Safari</b> (bukan dari dalam WhatsApp/Instagram).', 'Ketuk ikon <b>Bagikan</b> (kotak dengan panah ke atas): di <b>bilah bawah</b> pada iPhone, di <b>kanan atas</b> pada iPad.', 'Gulir menu ke bawah, pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.', 'Tutup Safari. Buka <b>CBT Nugraha</b> dari <b>ikon di layar utama</b> (bukan dari Safari), lalu login. Tampilan otomatis layar penuh tanpa bilah alamat.']
+        : ['Buka halaman ini di <b>Chrome</b>.', 'Ketuk menu <b>&#8942;</b> di kanan atas.', 'Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.', 'Buka <b>CBT Nugraha</b> dari ikon di layar utama.'];
+}
+function mobilePanel() {
+    if (IS_IOS || !(MOBILE || !FS_OK))
+        return '';
+    var M = CONFIG.MOBILE, sa = isStandalone(), ok = FS_OK || sa, need = !ok && fsPolicy() === 'wajib';
+    var T = { ok: ['border-emerald-500/40 bg-emerald-500/10 text-emerald-100', 'maximize'], warn: ['border-amber-500/40 bg-amber-500/10 text-amber-100', 'smartphone'], need: ['border-red-500/40 bg-red-500/10 text-red-100', 'smartphone'] }[ok ? 'ok' : need ? 'need' : 'warn'];
+    var title = ok ? (FS_OK ? 'Layar penuh didukung perangkat ini' : 'Berjalan sebagai aplikasi layar penuh') : need ? 'Pasang aplikasi dulu untuk memulai ujian' : 'Layar penuh tidak tersedia di peramban ini';
+    var msg = ok ? (FS_OK ? 'Saat ujian dimulai, layar otomatis menjadi penuh. Jika Anda keluar dari layar penuh, soal disembunyikan dan dicatat sebagai pelanggaran.' : 'Tidak ada bilah alamat atau tab. Berpindah aplikasi tetap dihitung pelanggaran.')
+        : need ? 'Ujian ini mewajibkan layar penuh. Pasang ke Layar Utama lalu buka dari ikonnya:' : 'Ujian tetap bisa dikerjakan. Jangan berpindah aplikasi, tab, atau mengunci layar karena dicatat sebagai pelanggaran. Agar layar penuh, pasang ke Layar Utama:';
+    var orient = M.ORIENTATION === 'landscape' ? 'Putar perangkat ke posisi <b>mendatar (lanskap)</b>.' : M.ORIENTATION === 'portrait' ? 'Gunakan perangkat dalam posisi <b>tegak (potret)</b>.' : '';
+    return "<div class=\"mb-6 rounded-2xl border p-4 text-sm ".concat(T[0], "\"><div class=\"flex items-start gap-3\">").concat(ic(T[1], 'w-5 h-5 shrink-0 mt-0.5'), "<div class=\"min-w-0 flex-1\"><div class=\"font-bold\">").concat(title, "</div><div class=\"mt-1 opacity-90\">").concat(msg, "</div>\n    ").concat(ok ? '' : "".concat(iosNote(), "<ol class=\"mt-2 list-decimal space-y-0.5 pl-5\">").concat(installSteps().map(function (s) { return "<li>".concat(s, "</li>"); }).join(''), "</ol><button id=\"pwa\" class=\"btn btn-primary mt-3 px-4 py-2 text-sm ").concat(installEvt ? '' : 'hidden', "\">").concat(ic('download', 'w-4 h-4'), " Pasang aplikasi</button>").concat((iosEnv() === 'inapp' || iosEnv() === 'other') ? "<button id=\"copylink\" class=\"btn btn-primary mt-3 px-4 py-2 text-sm\">".concat(ic('copy', 'w-4 h-4'), " Salin link portal</button>") : ''), "\n    ").concat(orient ? "<div class=\"mt-2 flex items-center gap-2 opacity-90\">".concat(ic('rotate-cw', 'w-4 h-4'), "<span>").concat(orient, "</span></div>") : '', "</div></div></div>");
+}
+function bindInstall() {
+    var _this = this;
+    var cl = $('#copylink');
+    if (cl)
+        cl.onclick = copyPortalLink;
+    var b = $('#pwa');
+    if (!b)
+        return;
+    b.onclick = function () { return __awaiter(_this, void 0, void 0, function () { var e_8; return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                if (!installEvt)
+                    return [2];
+                installEvt.prompt();
+                _a.label = 1;
+            case 1:
+                _a.trys.push([1, 3, , 4]);
+                return [4, installEvt.userChoice];
+            case 2:
+                _a.sent();
+                return [3, 4];
+            case 3:
+                e_8 = _a.sent();
+                return [3, 4];
+            case 4:
+                installEvt = null;
+                b.classList.add('hidden');
+                return [2];
+        }
+    }); }); };
+}
+function showInstallGuide() {
+    var acts = [];
+    if (IS_IOS && (iosEnv() === 'inapp' || iosEnv() === 'other'))
+        acts.push({ label: 'Salin link portal', cls: 'btn-ghost', fn: copyPortalLink });
+    acts.push({ label: 'Mengerti', cls: 'btn-primary' });
+    modal({ title: IS_IOS ? 'Aktifkan layar penuh di iPhone/iPad' : 'Pasang aplikasi untuk layar penuh', icon: 'smartphone', tone: 'indigo',
+        body: (IS_IOS ? 'Safari di iPhone tidak mengizinkan website tampil layar penuh. Caranya cukup <b>sekali saja</b> (sekitar 30 detik): pasang ke Layar Utama, lalu buka dari ikonnya.' : 'Ujian ini mewajibkan layar penuh, sedangkan peramban Anda tidak mendukungnya. Ikuti langkah ini:')
+            + iosNote() + "<ol class=\"mt-3 list-decimal space-y-1 pl-5\">".concat(installSteps().map(function (x) { return "<li>".concat(x, "</li>"); }).join(''), "</ol><div class=\"mt-3\">Setelah itu login kembali dari aplikasi tersebut.</div>"),
+        actions: acts });
+}
+function loadStudentExams() {
+    return __awaiter(this, arguments, void 0, function (force) {
+        var box, _a, e_9;
+        if (force === void 0) { force = true; }
+        return __generator(this, function (_b) {
+            switch (_b.label) {
+                case 0:
+                    box = $('#exams');
+                    if (!box)
+                        return [2];
+                    box.innerHTML = "<div class=\"flex items-center gap-2 text-sm text-slate-400\">".concat(ic('loader-2', 'w-4 h-4 spin'), " Mengambil data terbaru\u2026</div>");
+                    icons();
+                    _b.label = 1;
+                case 1:
+                    _b.trys.push([1, 4, , 5]);
+                    if (!(force || !S.examsAt || Date.now() - S.examsAt > 20000)) return [3, 3];
+                    _a = S;
+                    return [4, api('getExams')];
+                case 2:
+                    _a.exams = (_b.sent()).exams;
+                    S.examsAt = Date.now();
+                    _b.label = 3;
+                case 3: return [3, 5];
+                case 4:
+                    e_9 = _b.sent();
+                    box.innerHTML = "<div class=\"text-sm text-red-300\">".concat(esc(e_9.message), "</div>");
+                    return [2];
+                case 5:
+                    if (!S.exams.length) {
+                        box.innerHTML = "<div class=\"rounded-xl border border-dashed border-slate-600 p-6 text-center text-sm text-slate-400\">Belum ada ujian aktif untuk sekolah Anda. Tunggu instruksi proktor lalu tekan Perbarui.</div>";
+                        S.pick = null;
+                        syncStart();
+                        return [2];
+                    }
+                    if (!S.exams.find(function (e) { return e.id === S.pick; }))
+                        S.pick = S.exams.length === 1 ? S.exams[0].id : null;
+                    box.innerHTML = S.exams.map(function (e) {
+                        var done = e.myStatus === 'Selesai', lock = e.myStatus === 'Terkunci', run = e.myStatus === 'Sedang Mengerjakan';
+                        return "<button data-ex=\"".concat(esc(e.id), "\" ").concat(done ? 'disabled' : '', " class=\"glow w-full rounded-2xl border border-slate-700/70 bg-slate-900/50 p-4 text-left transition ").concat(done ? 'opacity-50' : 'hover:bg-slate-800/60', " ").concat(S.pick === e.id ? 'ring-2 ring-indigo-500' : '', "\">\n      <div class=\"flex items-center justify-between gap-3\"><div class=\"font-semibold text-white\">").concat(esc(e.name), "</div>").concat(done ? '<span class="badge b-slate">Selesai</span>' : lock ? '<span class="badge b-red">Terkunci</span>' : run ? '<span class="badge b-indigo">Dilanjutkan</span>' : '<span class="badge b-green">Aktif</span>', "</div>\n      <div class=\"mt-2 flex gap-4 text-xs text-slate-400\"><span class=\"flex items-center gap-1\">").concat(ic('timer', 'w-3.5 h-3.5'), " ").concat(e.duration, " menit</span><span class=\"flex items-center gap-1\">").concat(ic('shield-alert', 'w-3.5 h-3.5'), " Maks. ").concat(e.max, " pelanggaran</span></div></button>");
+                    }).join('');
+                    box.querySelectorAll('[data-ex]').forEach(function (b) { return b.onclick = function () { S.pick = b.dataset.ex; loadPickUI(); }; });
+                    icons();
+                    syncStart();
+                    return [2];
+            }
+        });
+    });
+}
+function loadPickUI() { document.querySelectorAll('[data-ex]').forEach(function (b) { return b.classList.toggle('ring-2', b.dataset.ex === S.pick); }); document.querySelectorAll('[data-ex]').forEach(function (b) { return b.classList.toggle('ring-indigo-500', b.dataset.ex === S.pick); }); syncStart(); }
+function syncStart() { var b = $('#start'); if (b)
+    b.disabled = !(S.pick && $('#agree').checked); }
+var X = null;
+function beginExam(examId_1) {
+    return __awaiter(this, arguments, void 0, function (examId, resume) {
+        var noFS, e_10, btn, r, e_11;
+        if (resume === void 0) { resume = false; }
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    if (!examId)
+                        return [2];
+                    if (!resume && CONFIG.AI_GUARD) {
+                        if (navigator.webdriver)
+                            return [2, toast('Peramban otomatis / agen AI terdeteksi. Gunakan peramban biasa tanpa otomatisasi.', 'err', 7000)];
+                        if (CONFIG.LAYOUT_GUARD && layoutIssue())
+                            return [2, toast('Layar terdeteksi terbagi / tidak penuh (split-screen atau jendela mengambang). Tutup aplikasi lain, buat jendela ini satu layar penuh, lalu coba lagi.', 'err', 7000)];
+                        if (CONFIG.BLOCK_MULTI_SCREEN && window.screen && window.screen.isExtended)
+                            return [2, toast('Terdeteksi lebih dari satu layar. Lepas layar tambahan (monitor kedua/proyektor) lalu coba lagi.', 'err', 7000)];
+                    }
+                    noFS = false;
+                    if (!!resume) return [3, 5];
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 3, , 4]);
+                    if (!FS_OK)
+                        throw new Error('nofs');
+                    return [4, reqFS()];
+                case 2:
+                    _a.sent();
+                    lockOrientation();
+                    return [3, 4];
+                case 3:
+                    e_10 = _a.sent();
+                    if (!(MOBILE && CONFIG.ALLOW_MOBILE))
+                        return [2, toast(MOBILE ? 'Ujian lewat HP tidak diizinkan. Gunakan laptop atau PC.' : 'Layar penuh ditolak atau tidak didukung. Gunakan Chrome/Edge di laptop atau PC.', 'err', 6000)];
+                    if (!isStandalone() && fsPolicy() === 'wajib')
+                        return [2, showInstallGuide()];
+                    noFS = true;
+                    return [3, 4];
+                case 4: return [3, 6];
+                case 5:
+                    noFS = !FS_OK;
+                    _a.label = 6;
+                case 6:
+                    btn = $('#start');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerHTML = "".concat(ic('loader-2', 'w-4 h-4 spin'), " Menyiapkan\u2026");
+                        icons();
+                    }
+                    _a.label = 7;
+                case 7:
+                    _a.trys.push([7, 9, , 10]);
+                    return [4, api('startExam', { examId: examId })];
+                case 8:
+                    r = _a.sent();
+                    return [3, 10];
+                case 9:
+                    e_11 = _a.sent();
+                    if (inFS())
+                        exitFS().catch(function () { });
+                    toast(e_11.message, 'err', 5000);
+                    if (resume) {
+                        sessionStorage.removeItem('cbt_exam');
+                        document.body.classList.remove('in-exam');
+                        return [2, go('siswaDash')];
+                    }
+                    if (S.view === 'siswaDash') {
+                        loadStudentExams();
+                        if (btn) {
+                            btn.innerHTML = "".concat(ic('play', 'w-4 h-4'), " Mulai Ujian");
+                            icons();
+                        }
+                    }
+                    return [2];
+                case 10:
+                    sessionStorage.setItem('cbt_exam', examId);
+                    X = {
+                        exam: r.exam, sid: r.session.id, max: r.session.max, v: r.session.violations, state: 'run', link: r.exam.link || '',
+                        offset: r.session.serverNow - Date.now(), endsAt: r.session.endsAt, lastV: 0, pending: [], off: [], timers: [], resumed: resume,
+                        unlockAt: r.session.unlockAt || 0, locks: r.session.locks || 0, lastNote: r.session.note || '',
+                        noFS: noFS
+                    };
+                    document.body.classList.add('in-exam');
+                    clearTimers();
+                    renderExam();
+                    attachGuards();
+                    if (CONFIG.KEEP_AWAKE)
+                        keepAwake(true);
+                    if (r.session.status === 'Terkunci')
+                        showLockout('cheat');
+                    else {
+                        if (!X.noFS && !inFS())
+                            showPause();
+                        if (noFS && !resume)
+                            toast(isStandalone() ? 'Berjalan sebagai aplikasi layar penuh. Pindah aplikasi tetap dihitung pelanggaran.' : 'Mode HP: tanpa layar penuh. Pindah aplikasi/tab tetap dihitung pelanggaran.', 'info', 6000);
+                        if (resume)
+                            violation('reload', 'Halaman dimuat ulang saat ujian');
+                    }
+                    X.timers.push(setInterval(tick, 500));
+                    X.timers.push(setTimeout(function () { if (X)
+                        X.timers.push(setInterval(heartbeat, CONFIG.HEARTBEAT_MS)); }, Math.random() * CONFIG.HEARTBEAT_MS));
+                    X.timers.push(setInterval(function () { if (X.state === 'locked')
+                        heartbeat(); }, CONFIG.LOCKED_POLL_MS));
+                    return [2];
+            }
+        });
+    });
+}
+function makeEmail(u) {
+    var dom = String(CONFIG.PREFILL_EMAIL_DOMAIN || '').trim();
+    if (!dom || !u)
+        return '';
+    return String(u.nomor || 'siswa').toLowerCase().replace(/[^a-z0-9._-]+/g, '_') + '@' + dom;
+}
+function buildFormUrl(link) {
+    if (!link)
+        return '';
+    var u = S.user || {};
+    var vals = { nama: u.nama, nomor: u.nomor, kelas: u.kelas, sekolah: u.school, email: makeEmail(u) };
+    var url = String(link).replace(/(?:\{|%7B)(nama|nomor|kelas|sekolah|email)(?:\}|%7D)/gi, function (m, k) { return encodeURIComponent(vals[k.toLowerCase()] || ''); });
+    if (CONFIG.PREFILL_EMAIL_DOMAIN && /docs\.google\.com\/forms/i.test(url) && !/[?&]emailAddress=/i.test(url))
+        url += (url.indexOf('?') > -1 ? '&' : '?') + 'emailAddress=' + encodeURIComponent(makeEmail(u));
+    return url;
+}
+function hideFormLoader() { var _a; (_a = $('#frmload')) === null || _a === void 0 ? void 0 : _a.remove(); }
+function reloadForm() {
+    var f = $('#frm');
+    if (!f || !X || X.state !== 'run')
+        return;
+    X.awayArm = Date.now() + 1500;
+    var m = f.parentNode, ld = document.createElement('div');
+    ld.id = 'frmload';
+    ld.className = 'pointer-events-none absolute inset-0 grid place-items-center bg-white text-center text-sm text-slate-500';
+    ld.innerHTML = '<div>Memuat ulang formulir…</div>';
+    m.appendChild(ld);
+    f.src = 'about:blank';
+    setTimeout(function () { var g = $('#frm'); if (g && X)
+        g.src = buildFormUrl(X.link); }, 200);
+    setTimeout(hideFormLoader, 12000);
+}
+function askReloadForm() {
+    if (!X || X.state !== 'run')
+        return;
+    modal({ title: 'Muat ulang formulir?', icon: 'refresh-cw', tone: 'indigo', body: 'Gunakan jika formulir tampil tetapi tidak bisa disentuh/diisi, atau tidak tampil. <b>Jawaban yang belum dikirim bisa hilang.</b> Waktu ujian tetap berjalan dan ini tidak dihitung pelanggaran.',
+        actions: [{ label: 'Batal', cls: 'btn-ghost' }, { label: 'Muat ulang', cls: 'btn-primary', fn: reloadForm }] });
+}
+function renderExam() {
+    var u = S.user;
+    app.innerHTML = "<div class=\"flex h-full flex-col bg-[#0B1324]\">\n    <header class=\"noselect z-10 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-700/50 bg-[#101A30]/95 px-3 py-2 backdrop-blur sm:gap-x-4 sm:px-4 sm:py-2.5\">\n      <div class=\"min-w-[6rem] flex-1\"><div class=\"truncate text-sm font-bold text-white\">".concat(esc(X.exam.name), "</div><div class=\"truncate text-xs text-slate-400\">").concat(esc(X.exam.school), " \u00B7 ").concat(esc(u.nama), " \u00B7 ").concat(esc(u.kelas), "</div></div>\n      <div id=\"conn\" class=\"flex items-center gap-2 text-xs text-slate-400\"><span class=\"pulse\"></span><span class=\"hidden sm:inline\">Terhubung</span></div>\n      <div id=\"vbadge\" class=\"badge b-green px-3 py-1.5 text-xs\">").concat(ic('shield-alert', 'w-3.5 h-3.5'), " <span class=\"hidden sm:inline\">Pelanggaran:</span> <span id=\"vn\">").concat(X.v, "</span> / ").concat(X.max, "</div>\n      <div id=\"timer\" class=\"flex items-center gap-2 rounded-xl bg-slate-800 px-2.5 py-1 font-mono text-base font-bold tabular-nums text-white sm:px-3 sm:py-1.5 sm:text-lg\">").concat(ic('timer', 'w-4 h-4'), "<span id=\"tv\">--:--</span></div>\n      <button id=\"reloadfrm\" class=\"btn btn-ghost px-2.5 py-2 text-xs sm:px-3\" title=\"Muat ulang formulir\">").concat(ic('refresh-cw', 'w-4 h-4'), "<span class=\"hidden sm:inline\">Muat ulang form</span></button>\n      <button id=\"finish\" class=\"btn btn-red px-4 py-2 text-sm\">").concat(ic('flag', 'w-4 h-4'), " <span class=\"hidden sm:inline\">Selesai Ujian</span><span class=\"sm:hidden\">Selesai</span></button>\n    </header>\n    <div id=\"sb\" class=\"hidden\" role=\"alert\" style=\"color:#fff;text-align:center;font-weight:700;padding:.6rem 1rem;font-size:.9rem\"></div>\n    <main class=\"relative flex-1 bg-white\" style=\"overflow:auto;-webkit-overflow-scrolling:touch\">").concat(X.link ? "<iframe id=\"frm\" title=\"Formulir ujian\" class=\"absolute inset-0 h-full w-full border-0\" src=\"".concat(esc(buildFormUrl(X.link)), "\" allow=\"fullscreen\">Memuat\u2026</iframe>\n      <div id=\"frmload\" class=\"pointer-events-none absolute inset-0 grid place-items-center bg-white p-6 text-center text-sm text-slate-500\"><div>Memuat formulir\u2026<div class=\"mt-2 text-xs text-slate-400\">Jika formulir tampil tetapi tidak bisa diisi, tekan tombol \u201CMuat ulang form\u201D di bagian atas.</div></div></div>") : '', "</main></div>");
+    $('#finish').onclick = confirmFinish;
+    $('#reloadfrm').onclick = askReloadForm;
+    icons();
+    tick();
+    var fr = $('#frm');
+    if (fr) {
+        fr.addEventListener('load', hideFormLoader);
+        setTimeout(hideFormLoader, 10000);
+    }
+}
+function banner(text, tone) {
+    var el = $('#sb');
+    if (!el)
+        return;
+    el.style.background = tone === 'red' ? '#DC2626' : '#B45309';
+    el.className = tone === 'red' ? 'blink-soft' : '';
+    el.textContent = text;
+}
+function alertUser() {
+    try {
+        navigator.vibrate && navigator.vibrate([250, 120, 250]);
+    }
+    catch (e) { }
+    try {
+        var A_1 = new (window.AudioContext || window.webkitAudioContext)(), o_1 = A_1.createOscillator(), g = A_1.createGain();
+        o_1.connect(g);
+        g.connect(A_1.destination);
+        o_1.frequency.value = 880;
+        g.gain.value = .08;
+        o_1.start();
+        setTimeout(function () { o_1.stop(); A_1.close(); }, 350);
+    }
+    catch (e) { }
+}
+function tick() {
+    var _a;
+    if (!X || X.state !== 'run')
+        return;
+    var left = (X.endsAt - (Date.now() + X.offset)) / 1000;
+    var tv = $('#tv');
+    if (tv)
+        tv.textContent = fmtTime(left);
+    var t = $('#timer');
+    if (t)
+        t.classList.toggle('blink-red', left < 300);
+    if (left <= 0) {
+        var grace = Math.max(0, +CONFIG.SUBMIT_GRACE_SEC || 0);
+        var gl = (X.endsAt + grace * 1000 - (Date.now() + X.offset)) / 1000;
+        if (gl <= 0)
+            return timeUp();
+        if (!X.grace) {
+            X.grace = true;
+            alertUser();
+            (_a = $('#warn')) === null || _a === void 0 ? void 0 : _a.remove();
+        }
+        banner("WAKTU HABIS! Tekan tombol KIRIM pada formulir SEKARANG. Layar terkunci otomatis dalam ".concat(Math.ceil(gl), " detik."), 'red');
+        return;
+    }
+    X.warned = X.warned || {};
+    (CONFIG.WARN_MINUTES || []).forEach(function (m) {
+        if (left <= m * 60 && !X.warned[m]) {
+            X.warned[m] = true;
+            alertUser();
+            banner("Sisa waktu ".concat(m, " menit. Periksa jawaban Anda, lalu tekan tombol KIRIM di bagian bawah formulir."), m <= 1 ? 'red' : 'amber');
+            toast("Sisa waktu ".concat(m, " menit. Segera tekan Kirim."), 'err', 6000);
+        }
+    });
+}
+function updBadge() {
+    var b = $('#vbadge');
+    if (!b)
+        return;
+    $('#vn').textContent = X.v;
+    var r = X.v / X.max;
+    b.className = 'badge px-3 py-1.5 text-xs ' + (r >= 1 ? 'b-red' : r >= .5 ? 'b-red' : X.v ? 'b-indigo' : 'b-green');
+}
+function setConn(ok) {
+    S.online = ok;
+    var c = $('#conn');
+    if (c) {
+        c.querySelector('.pulse').style.setProperty('--c', ok ? '#10B981' : '#EF4444');
+        c.querySelector('span:last-child').textContent = ok ? 'Terhubung' : 'Terputus — mencoba lagi';
+    }
+}
+function applySession(s, hold) {
+    if (!X || !s)
+        return;
+    X.v = s.violations;
+    X.max = s.max;
+    X.endsAt = s.endsAt;
+    X.offset = s.serverNow - Date.now();
+    X.unlockAt = s.unlockAt || 0;
+    X.locks = s.locks || 0;
+    X.lastNote = s.note || '';
+    updBadge();
+    if (s.status === 'Terkunci' && X.state === 'run')
+        showLockout('cheat');
+    else if (s.status === 'Selesai' && X.state !== 'done') {
+        s.note === 'Waktu habis' ? showLockout('time') : endExam();
+    }
+    else if (s.status === 'Terkunci' && X.state === 'locked' && X.unlockAt > 0 && !$('#unlockcd'))
+        showLockout('cheat');
+    else if (s.status === 'Sedang Mengerjakan' && X.state === 'locked' && !hold)
+        resumeAfterUnlock();
+}
+function heartbeat() {
+    return __awaiter(this, void 0, void 0, function () {
+        var r, e_12;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    if (!X || X.state === 'done')
+                        return [2];
+                    flushOutbox().catch(function () { });
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 3, , 4]);
+                    return [4, api('heartbeat', { sessionId: X.sid, wantLink: X.state === 'locked' })];
+                case 2:
+                    r = _a.sent();
+                    setConn(true);
+                    if (r.link)
+                        X.link = r.link;
+                    applySession(r.session);
+                    return [3, 4];
+                case 3:
+                    e_12 = _a.sent();
+                    setConn(false);
+                    return [3, 4];
+                case 4: return [2];
+            }
+        });
+    });
+}
+function violation(type, label) {
+    if (!X || X.state !== 'run' || X.grace)
+        return;
+    var now = Date.now();
+    if (now - X.lastV < 1500)
+        return;
+    X.lastV = now;
+    X.v++;
+    updBadge();
+    var n = X.v, lock = n >= X.max;
+    var x = X;
+    x.inflight = (x.inflight || 0) + 1;
+    x.q = (x.q || Promise.resolve()).then(function () { return api('logViolation', { sessionId: x.sid, type: type, detail: label }).then(function (r) { x.inflight--; if (X === x) {
+        setConn(true);
+        applySession(r.session, x.inflight > 0);
+    } }, function () { x.inflight--; outboxAdd('logViolation', { sessionId: x.sid, type: type, detail: label }); if (X === x)
+        setConn(false); }); });
+    if (lock)
+        return showLockout('cheat');
+    showWarn("Peringatan! Anda meninggalkan halaman ujian (Pelanggaran ke-".concat(n, " dari ").concat(X.max, ")"), label);
+}
+function showWarn(text, why) {
+    var _a;
+    var L = $('#layer');
+    (_a = $('#warn')) === null || _a === void 0 ? void 0 : _a.remove();
+    var el = document.createElement('div');
+    el.id = 'warn';
+    el.className = 'pointer-events-auto fixed inset-0 z-[95] flex items-center justify-center bg-red-950/70 p-4 backdrop-blur-sm';
+    el.innerHTML = "<div class=\"glass modal-in shake danger-glow w-full max-w-md rounded-2xl p-6 text-center\"><div class=\"mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-red-500/20 text-red-300\">".concat(ic('siren', 'w-7 h-7'), "</div>\n    <h3 class=\"text-lg font-extrabold text-red-200\">").concat(esc(text), "</h3><p class=\"mt-2 text-sm text-slate-300\">Penyebab: ").concat(esc(why), ". Pelanggaran dicatat dan dapat dilihat oleh pengawas.</p>\n    <button class=\"btn btn-red mt-5 w-full\" id=\"warnok\">Saya mengerti</button></div>");
+    L.appendChild(el);
+    icons();
+    $('#warnok').onclick = function () { return el.remove(); };
+}
+function showPause() {
+    var _this = this;
+    if (!X || X.noFS || X.state !== 'run' || $('#pause'))
+        return;
+    var el = document.createElement('div');
+    el.id = 'pause';
+    el.className = 'pointer-events-auto fixed inset-0 z-[88] flex items-center justify-center bg-slate-950 p-6 text-center';
+    el.innerHTML = "<div class=\"max-w-md\"><div class=\"mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-amber-500/15 text-amber-300\">".concat(ic('maximize', 'w-8 h-8'), "</div>\n    <h2 class=\"text-2xl font-extrabold text-white\">Kembali ke layar penuh</h2><p class=\"mt-2 text-sm text-slate-400\">Soal disembunyikan sampai Anda masuk kembali ke mode layar penuh. Waktu ujian tetap berjalan, dan waktu di luar layar penuh dihitung sebagai pelanggaran.</p>\n    <button class=\"btn btn-primary mt-6\" id=\"fsback\">").concat(ic('maximize', 'w-4 h-4'), " Lanjutkan ujian</button></div>");
+    $('#layer').appendChild(el);
+    icons();
+    $('#fsback').onclick = function () { return __awaiter(_this, void 0, void 0, function () { var e_13; return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                return [4, reqFS()];
+            case 1:
+                _a.sent();
+                lockOrientation();
+                el.remove();
+                return [3, 3];
+            case 2:
+                e_13 = _a.sent();
+                toast('Layar penuh ditolak browser.', 'err');
+                return [3, 3];
+            case 3: return [2];
+        }
+    }); }); };
+}
+function lostFocus() { return !!X && X.focusApi !== false && !document.hasFocus(); }
+function awayReason() {
+    if (document.hidden)
+        return ['tab', 'Berpindah tab / meminimalkan jendela'];
+    if (lostFocus())
+        return ['focus', 'Fokus halaman hilang (aplikasi, panel, atau jendela lain aktif)'];
+    if (!X.noFS && !inFS())
+        return ['fullscreen', 'Keluar dari layar penuh'];
+    return null;
+}
+function awayBegin(type, label) {
+    if (!X || X.state !== 'run' || X.away)
+        return;
+    if (X.awayArm && Date.now() < X.awayArm)
+        return;
+    if (!CONFIG.AWAY_GUARD)
+        return violation(type, label);
+    X.away = { since: Date.now(), strikes: 0, ok: 0 };
+    violation(type, label);
+    if (X && X.state === 'run' && (document.hidden || lostFocus()))
+        showAwayCover();
+}
+function awayTick() {
+    var _a, _b;
+    if (!X)
+        return;
+    if (X.state !== 'run') {
+        if (X.away)
+            X.away = null;
+        (_a = $('#awaycover')) === null || _a === void 0 ? void 0 : _a.remove();
+        return;
+    }
+    if (!CONFIG.AWAY_GUARD)
+        return;
+    var r = awayReason();
+    if (r && !X.away)
+        return awayBegin(r[0], r[1]);
+    if (!X.away)
+        return;
+    if (r) {
+        X.away.ok = 0;
+        awayCheck();
+        if (X && X.state === 'run') {
+            if (!$('#awaycover') && (document.hidden || lostFocus()))
+                showAwayCover();
+            var el = $('#awaysec'), lim = +CONFIG.AWAY_LOCK_SEC || 0;
+            if (el)
+                el.textContent = lim > 0 ? 'Terkunci otomatis dalam ' + Math.max(0, Math.ceil(lim - (Date.now() - X.away.since) / 1000)) + ' detik' : '';
+        }
+    }
+    else if (++X.away.ok >= 2) {
+        awayCheck();
+        if (X)
+            X.away = null;
+        (_b = $('#awaycover')) === null || _b === void 0 ? void 0 : _b.remove();
+    }
+}
+function awayCheck() {
+    var A = X && X.away;
+    if (!A || X.state !== 'run' || X.grace)
+        return;
+    var sec = (Date.now() - A.since) / 1000, lim = +CONFIG.AWAY_LOCK_SEC || 0, step = +CONFIG.AWAY_STRIKE_SEC || 0;
+    if (lim > 0 && sec >= lim)
+        return lockNow('Meninggalkan halaman ujian ' + Math.round(sec) + ' detik (batas ' + lim + ' detik)');
+    if (step > 0) {
+        var due = Math.floor(sec / step);
+        while (X && X.state === 'run' && A.strikes < due) {
+            A.strikes++;
+            X.lastV = 0;
+            violation('away', 'Masih di luar halaman ujian (' + Math.round(sec) + ' detik)');
+        }
+    }
+}
+function lockNow(label) {
+    for (var i = 0; X && X.state === 'run' && i < 60; i++) {
+        X.lastV = 0;
+        violation('away', label);
+    }
+}
+function showAwayCover() {
+    if (!X || $('#awaycover'))
+        return;
+    var lim = +CONFIG.AWAY_LOCK_SEC || 0, step = +CONFIG.AWAY_STRIKE_SEC || 0;
+    var el = document.createElement('div');
+    el.id = 'awaycover';
+    el.className = 'pointer-events-auto fixed inset-0 z-[94] flex items-center justify-center bg-slate-950 p-6 text-center';
+    el.innerHTML = "<div class=\"max-w-md\"><div class=\"mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-red-500/20 text-red-300 danger-glow\">".concat(ic('eye-off', 'w-8 h-8'), "</div>\n    <h2 class=\"text-2xl font-extrabold text-white\">Soal disembunyikan</h2>\n    <p class=\"mt-2 text-sm text-slate-300\">Anda meninggalkan halaman ujian. Kembali ke halaman ini sekarang.").concat(step ? ' Setiap ' + step + ' detik di luar halaman = +1 pelanggaran.' : '').concat(lim ? ' Lebih dari ' + lim + ' detik, ujian terkunci otomatis.' : '', "</p>\n    <p id=\"awaysec\" class=\"mt-4 font-mono text-xl font-bold text-red-300\"></p></div>");
+    $('#layer').appendChild(el);
+    icons();
+}
+function attachGuards() {
+    var on = function (t, ev, fn, o) { t.addEventListener(ev, fn, o); X.off.push(function () { return t.removeEventListener(ev, fn, o); }); };
+    X.awayArm = Date.now() + 1200;
+    X.focusApi = true;
+    if (IS_IOS) {
+        var miss_1 = 0;
+        [550, 1000].forEach(function (ms) { return setTimeout(function () { if (X && X.state === 'run' && !X.away && !document.hidden && !document.hasFocus() && ++miss_1 === 2)
+            X.focusApi = false; }, ms); });
+    }
+    on(document, 'visibilitychange', function () {
+        if (document.hidden)
+            awayBegin('tab', 'Berpindah tab / meminimalkan jendela');
+        else {
+            if (CONFIG.KEEP_AWAKE && X && X.state === 'run')
+                keepAwake(true);
+            awayTick();
+        }
+    });
+    on(window, 'blur', function () { return setTimeout(function () { if (lostFocus())
+        awayBegin('blur', 'Jendela kehilangan fokus (pindah aplikasi / jendela lain)'); }, 120); });
+    on(window, 'focus', function () { return setTimeout(awayTick, 80); });
+    on(window, 'pageshow', function () { return setTimeout(awayTick, 50); });
+    X.timers.push(setInterval(awayTick, 250));
+    var fsch = function () {
+        var _a;
+        if (!X || X.noFS)
+            return;
+        if (!inFS()) {
+            if (X.state === 'run') {
+                showPause();
+                violation('fullscreen', 'Keluar dari layar penuh');
+            }
+        }
+        else
+            (_a = $('#pause')) === null || _a === void 0 ? void 0 : _a.remove();
+    };
+    on(document, 'fullscreenchange', fsch);
+    on(document, 'webkitfullscreenchange', fsch);
+    on(document, 'contextmenu', function (e) { e.preventDefault(); toast('Klik kanan dinonaktifkan.', 'err', 1800); });
+    ['copy', 'cut', 'paste', 'dragstart', 'selectstart'].forEach(function (ev) { return on(document, ev, function (e) { return e.preventDefault(); }); });
+    on(window, 'keydown', function (e) {
+        var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+        var bad = k === 'f12' || k === 'f11' || k === 'f5' || (c && e.shiftKey && k.length === 1) || (e.altKey && k.length === 1) || (c && ['u', 's', 'p', 'c', 'v', 'x', 'r', 'w', 'n', 't'].includes(k)) || (e.altKey && ['tab', 'f4', 'arrowleft'].includes(k));
+        if (bad) {
+            e.preventDefault();
+            e.stopPropagation();
+            toast('Pintasan keyboard ini dinonaktifkan selama ujian.', 'err', 1800);
+            return;
+        }
+        if (k === 'meta' || k === 'os')
+            violation('key', 'Menekan tombol Windows/Command');
+    }, true);
+    on(window, 'keyup', function (e) {
+        var _a;
+        if ((e.key || '') === 'PrintScreen') {
+            (_a = navigator.clipboard) === null || _a === void 0 ? void 0 : _a.writeText('').catch(function () { });
+            violation('screenshot', 'Menekan PrintScreen');
+        }
+    });
+    on(window, 'beforeunload', function (e) { if (X && X.state === 'run') {
+        e.preventDefault();
+        e.returnValue = '';
+    } });
+    on(window, 'offline', function () { return setConn(false); });
+    if (CONFIG.AI_GUARD)
+        attachAIGuards(on);
+    on(window, 'online', function () { setConn(true); heartbeat(); });
+}
+function attachAIGuards(on) {
+    var AI_RE = /gemini|bard|chatgpt|openai|copilot|perplexity|deepseek|claude|monica|sider|merlin|maxai|harpa|aitopia|ask-?ai|ai-?assist/i;
+    var ours = function (n) { return n.closest && n.closest('#app,#layer,#toasts,.bg-scene'); };
+    var scan = function (n) {
+        if (!X || n.nodeType !== 1 || X.aiSeen || ours(n))
+            return;
+        var sig = [n.tagName, n.id, typeof n.className === 'string' ? n.className : '', n.getAttribute('src') || '', n.getAttribute('data-extension') || ''].join(' ');
+        if (AI_RE.test(sig)) {
+            X.aiSeen = true;
+            violation('ai-ext', 'Ekstensi / asisten AI terdeteksi di halaman');
+        }
+    };
+    document.querySelectorAll('body *, html > *').forEach(scan);
+    var mo = new MutationObserver(function (ms) { return ms.forEach(function (m) { return m.addedNodes.forEach(function (n) { if (n.nodeType !== 1 || ours(n))
+        return; scan(n); n.querySelectorAll('*').forEach(scan); }); }); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    X.off.push(function () { return mo.disconnect(); });
+    on(document, 'enterpictureinpicture', function () { return violation('pip', 'Picture-in-Picture dibuka'); });
+    if (window.documentPictureInPicture)
+        on(window.documentPictureInPicture, 'enter', function () { return violation('pip', 'Jendela mengambang (PiP) dibuka'); });
+    if (window.screen && screen.addEventListener)
+        on(screen, 'change', function () { if (screen.isExtended)
+            violation('screen', 'Layar kedua terdeteksi'); });
+    if (CONFIG.LAYOUT_GUARD)
+        attachLayoutGuard(on);
+}
+function deviceLandscape(iw, ih) {
+    try {
+        if (screen.orientation && screen.orientation.type)
+            return screen.orientation.type.indexOf('landscape') === 0;
+    }
+    catch (e) { }
+    if (typeof window.orientation === 'number')
+        return Math.abs(window.orientation) === 90;
+    return screen.width > screen.height || (!MOBILE && iw > ih);
+}
+function layoutIssue() {
+    try {
+        if (/iPhone|iPod/i.test(navigator.userAgent))
+            return '';
+        var vv = window.visualViewport, de = document.documentElement;
+        var iw = Math.max(window.innerWidth, de.clientWidth || 0, vv ? Math.round(vv.width * vv.scale) : 0);
+        var ih = Math.max(window.innerHeight, de.clientHeight || 0, vv ? Math.round(vv.height * vv.scale) : 0);
+        var sw = screen.width, sh = screen.height;
+        if (!iw || !ih || !sw || !sh)
+            return '';
+        if (CONFIG.BLOCK_MULTI_SCREEN && screen.isExtended)
+            return 'Terdeteksi lebih dari satu layar (monitor kedua / proyektor)';
+        var land = deviceLandscape(iw, ih), a = Math.min(sw, sh), b = Math.max(sw, sh);
+        var SW = land ? b : a, SH = land ? a : b;
+        var aspectRatio = (iw / ih) / (SW / SH);
+        if ((MOBILE || inFS()) && aspectRatio < CONFIG.SPLIT_MIN_RATIO)
+            return 'Lebar jendela mengecil (split-screen / jendela mengambang)';
+        if (MOBILE && iw < SW * CONFIG.SPLIT_MIN_RATIO)
+            return 'Lebar jendela lebih kecil dari layar (split-screen)';
+        if (MOBILE && !land) {
+            var typing = document.activeElement && document.activeElement.tagName === 'IFRAME';
+            var lim = typing ? Math.min(0.38, CONFIG.SPLIT_MIN_RATIO_H) : CONFIG.SPLIT_MIN_RATIO_H;
+            if (ih < SH * lim)
+                return 'Tinggi jendela mengecil (split-screen atas-bawah)';
+        }
+    }
+    catch (e) { }
+    return '';
+}
+function foreignOverlay() {
+    var e_14, _a;
+    try {
+        var W = window.innerWidth, H = window.innerHeight;
+        var pts = [[.5, .5], [.15, .3], [.85, .3], [.15, .75], [.85, .75], [.5, .2], [.5, .85], [.05, .5], [.95, .5]];
+        try {
+            for (var pts_1 = __values(pts), pts_1_1 = pts_1.next(); !pts_1_1.done; pts_1_1 = pts_1.next()) {
+                var _b = __read(pts_1_1.value, 2), fx = _b[0], fy = _b[1];
+                var el = document.elementFromPoint(Math.round(W * fx), Math.round(H * fy));
+                if (!el || el === document.body || el === document.documentElement)
+                    continue;
+                if (el.closest && el.closest('#app,#layer,#toasts'))
+                    continue;
+                return (el.tagName || 'elemen').toLowerCase() + (el.id ? '#' + el.id : '');
+            }
+        }
+        catch (e_14_1) { e_14 = { error: e_14_1 }; }
+        finally {
+            try {
+                if (pts_1_1 && !pts_1_1.done && (_a = pts_1.return)) _a.call(pts_1);
+            }
+            finally { if (e_14) throw e_14.error; }
+        }
+    }
+    catch (e) { }
+    return '';
+}
+function showSplitBlock(why) {
+    if ($('#splitblock')) {
+        var w = $('#splitwhy');
+        if (w)
+            w.textContent = why;
+        return;
+    }
+    var el = document.createElement('div');
+    el.id = 'splitblock';
+    el.className = 'pointer-events-auto fixed inset-0 z-[97] flex items-center justify-center bg-slate-950 p-6 text-center';
+    el.innerHTML = "<div class=\"max-w-md\"><div class=\"mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-red-500/20 text-red-300 danger-glow\">".concat(ic('layout-panel-left', 'w-8 h-8'), "</div>\n    <h2 class=\"text-2xl font-extrabold text-white\">Tampilan tidak penuh</h2>\n    <p class=\"mt-2 text-sm text-slate-300\">Soal disembunyikan karena terdeteksi <b>split-screen, jendela mengambang, atau layar tertutup</b>. Waktu ujian tetap berjalan.</p>\n    <p class=\"mt-3 rounded-xl bg-black/30 px-3 py-2 text-xs text-red-200\">Penyebab: <span id=\"splitwhy\">").concat(esc(why), "</span></p>\n    <p class=\"mt-3 text-sm text-slate-400\">Tutup aplikasi/jendela lain dan kembalikan ke satu layar penuh. Halaman ini terbuka otomatis setelah tampilan normal.</p></div>");
+    $('#layer').appendChild(el);
+    icons();
+}
+function hideSplitBlock() { var _a; (_a = $('#splitblock')) === null || _a === void 0 ? void 0 : _a.remove(); }
+function attachLayoutGuard(on) {
+    var bad = 0, good = 0, active = false, quietUntil = Date.now() + 1500, shot = 0;
+    var check = function () {
+        if (!X)
+            return;
+        if (X.state === 'done') {
+            hideSplitBlock();
+            return;
+        }
+        if (!X.noFS && !inFS()) {
+            bad = 0;
+            return;
+        }
+        if (Date.now() < quietUntil)
+            return;
+        var fo = layoutIssue() ? '' : foreignOverlay();
+        var why = layoutIssue() || (fo ? 'Ada panel/overlay lain menutupi halaman (' + fo + ')' : '');
+        if (why) {
+            good = 0;
+            bad++;
+            if (bad >= 2 && !active) {
+                active = true;
+                showSplitBlock(why);
+                if (X.state === 'run') {
+                    X.lastV = 0;
+                    violation('split', why);
+                }
+            }
+            else if (active)
+                showSplitBlock(why);
+        }
+        else {
+            bad = 0;
+            if (active && ++good >= 2) {
+                active = false;
+                hideSplitBlock();
+                X.lastV = Date.now();
+            }
+        }
+    };
+    X.timers.push(setInterval(check, 500));
+    var soon = function () { quietUntil = Date.now() + 900; };
+    on(window, 'orientationchange', soon);
+    if (screen.orientation && screen.orientation.addEventListener)
+        on(screen.orientation, 'change', soon);
+    on(window, 'resize', function () { clearTimeout(shot); shot = setTimeout(check, 250); });
+    if (window.visualViewport)
+        on(window.visualViewport, 'resize', function () { clearTimeout(shot); shot = setTimeout(check, 250); });
+    on(document, 'visibilitychange', function () { if (!document.hidden) {
+        quietUntil = Date.now() + 600;
+    } });
+    setTimeout(function () { quietUntil = 0; check(); }, 1200);
+}
+function cleanupExam() { var _a, _b; keepAwake(false); (_a = $('#awaycover')) === null || _a === void 0 ? void 0 : _a.remove(); (_b = $('#splitblock')) === null || _b === void 0 ? void 0 : _b.remove(); if (!X)
+    return; X.off.forEach(function (f) { return f(); }); X.timers.forEach(clearInterval); X = null; }
+/* ---- kunci bertingkat: dibuka otomatis (5 / 10 / 20 / 30 menit) ---- */
+function lockText() {
+    if (X && X.unlockAt > 0)
+        return 'Anda melebihi batas pelanggaran (kunci ke-' + (X.locks || 1) + '). Ujian akan dibuka otomatis setelah masa tunggu berakhir. Waktu ujian tetap berjalan selama terkunci.';
+    return 'Anda telah melebihi batas kecurangan yang diizinkan. Silakan hubungi proktor/pengawas ujian.';
+}
+function lockInfoHtml() {
+    if (X && X.unlockAt > 0)
+        return '<div style="margin-top:1.25rem;padding:1rem 1.5rem;border-radius:1rem;background:rgba(0,0,0,.3)"><div class="text-xs text-red-200">Dibuka otomatis dalam</div><div id="unlockcd" style="margin-top:.25rem;font:800 2.25rem/2.5rem ui-monospace,Menlo,Consolas,monospace;color:#fff">--:--</div><div class="text-xs text-red-200" style="margin-top:.5rem;opacity:.8">Atau hubungi proktor untuk membuka lebih cepat.</div></div>';
+    return '<div class="mt-5 inline-flex items-center gap-2 rounded-full bg-black/30 px-4 py-2 text-xs text-red-200"><span class="pulse" style="--c:#F87171"></span> Menunggu proktor\u2026 halaman ini akan terbuka otomatis jika kunci dilepas</div>';
+}
+function unlockTick() {
+    if (!X || X.state !== 'locked') {
+        if (X)
+            clearInterval(X.unlockTimer);
+        return;
+    }
+    var el = $('#unlockcd');
+    if (!el || !(X.unlockAt > 0))
+        return;
+    var left = Math.ceil((X.unlockAt - (Date.now() + X.offset)) / 1000);
+    if (left > 0) {
+        el.textContent = fmtTime(left);
+        return;
+    }
+    el.textContent = 'Membuka\u2026';
+    if (!X.unlockPoll || Date.now() - X.unlockPoll > 4000) {   // tanya server tiap 4 detik sampai kunci benar-benar terbuka
+        X.unlockPoll = Date.now();
+        heartbeat();
+    }
+}
+function showLockout(kind) {
+    var _a, _b, _c, _d, _e, _f;
+    if (!X)
+        return;
+    keepAwake(false);
+    X.state = kind === 'time' ? 'done' : 'locked';
+    (_a = $('#frm')) === null || _a === void 0 ? void 0 : _a.remove();
+    (_b = $('#pause')) === null || _b === void 0 ? void 0 : _b.remove();
+    (_c = $('#warn')) === null || _c === void 0 ? void 0 : _c.remove();
+    (_d = $('#splitblock')) === null || _d === void 0 ? void 0 : _d.remove();
+    (_e = $('#awaycover')) === null || _e === void 0 ? void 0 : _e.remove();
+    X.away = null;
+    (_f = $('#lockout')) === null || _f === void 0 ? void 0 : _f.remove();
+    X.link = '';
+    if (kind === 'time') {
+        X.timers.forEach(clearInterval);
+        X.timers = [];
+        api('finishExam', { sessionId: X.sid, reason: 'timeout' }).catch(function () { });
+        sessionStorage.removeItem('cbt_exam');
+        if (inFS())
+            exitFS().catch(function () { });
+    }
+    var cheat = kind === 'cheat';
+    var el = document.createElement('div');
+    el.id = 'lockout';
+    el.className = 'pointer-events-auto fixed inset-0 z-[99] flex items-center justify-center p-6 text-center ' + (cheat ? 'bg-red-950' : 'bg-slate-950');
+    el.innerHTML = "<div class=\"enter max-w-lg\"><div class=\"mx-auto mb-6 grid h-24 w-24 place-items-center rounded-full ".concat(cheat ? 'bg-red-500/20 text-red-300 danger-glow' : 'bg-amber-500/15 text-amber-300', "\">").concat(ic(cheat ? 'lock' : 'hourglass', 'w-12 h-12'), "</div>\n    <h1 class=\"text-3xl font-extrabold tracking-tight text-white sm:text-4xl\">").concat(cheat ? 'UJIAN TERKUNCI!' : 'WAKTU HABIS', "</h1>\n    <p class=\"mt-4 text-base leading-relaxed text-slate-200\">").concat(cheat ? lockText() : 'Waktu ujian telah berakhir. Jawaban yang sudah Anda kirim lewat tombol Kirim pada formulir tersimpan. Jawaban yang belum dikirim tidak dapat diterima.', "</p>\n    ").concat(cheat ? lockInfoHtml() : '', "\n    <div class=\"mt-8\"><button id=\"lockout-out\" class=\"btn btn-ghost\">").concat(ic('log-out', 'w-4 h-4'), " Keluar</button></div></div>");
+    $('#layer').appendChild(el);
+    icons();
+    $('#lockout-out').onclick = function () { return logout(true); };
+    if (cheat && X.unlockAt > 0) {
+        clearInterval(X.unlockTimer);
+        X.unlockTimer = setInterval(unlockTick, 1000);
+        unlockTick();
+    }
+}
+function resumeAfterUnlock() {
+    return __awaiter(this, void 0, void 0, function () {
+        var r, e_15;
+        var _a;
+        return __generator(this, function (_b) {
+            switch (_b.label) {
+                case 0:
+                    _b.trys.push([0, 2, , 3]);
+                    return [4, api('heartbeat', { sessionId: X.sid, wantLink: true })];
+                case 1:
+                    r = _b.sent();
+                    X.link = r.link || '';
+                    return [3, 3];
+                case 2:
+                    e_15 = _b.sent();
+                    return [2];
+                case 3:
+                    (_a = $('#lockout')) === null || _a === void 0 ? void 0 : _a.remove();
+                    X.state = 'run';
+                    X.lastV = Date.now() + 3000;
+                    renderExam();
+                    if (CONFIG.KEEP_AWAKE)
+                        keepAwake(true);
+                    toast(/otomatis/i.test(X.lastNote || '') ? 'Kunci ujian dibuka otomatis. Silakan lanjutkan dan patuhi aturan ujian.' : 'Proktor membuka kunci ujian. Silakan lanjutkan.', 'ok', 5000);
+                    if (!inFS())
+                        showPause();
+                    return [2];
+            }
+        });
+    });
+}
+function confirmFinish() {
+    var _this = this;
+    if (!X || X.state !== 'run')
+        return;
+    modal({ title: 'Akhiri ujian?', icon: 'flag', tone: 'red', body: 'Pastikan Anda sudah menekan tombol <b>Kirim</b> pada formulir. Setelah diakhiri, Anda tidak dapat masuk kembali.',
+        actions: [{ label: 'Kembali ke soal', cls: 'btn-ghost' }, { label: 'Ya, akhiri ujian', cls: 'btn-red', fn: function () { return __awaiter(_this, void 0, void 0, function () {
+                    var queued, e_16;
+                    return __generator(this, function (_a) {
+                        switch (_a.label) {
+                            case 0:
+                                queued = false;
+                                _a.label = 1;
+                            case 1:
+                                _a.trys.push([1, 3, , 4]);
+                                return [4, api('finishExam', { sessionId: X.sid })];
+                            case 2:
+                                _a.sent();
+                                return [3, 4];
+                            case 3:
+                                e_16 = _a.sent();
+                                if (!(e_16 && e_16.net)) {
+                                    toast(e_16.message, 'err');
+                                    return [2];
+                                }
+                                outboxAdd('finishExam', { sessionId: X.sid });
+                                queued = true;
+                                return [3, 4];
+                            case 4:
+                                endExam(queued);
+                                return [2];
+                        }
+                    });
+                }); } }] });
+}
+function endExam(queued) {
+    var _a, _b, _c;
+    keepAwake(false);
+    if (!X)
+        return;
+    X.state = 'done';
+    X.timers.forEach(clearInterval);
+    X.timers = [];
+    sessionStorage.removeItem('cbt_exam');
+    if (inFS())
+        exitFS().catch(function () { });
+    (_a = $('#frm')) === null || _a === void 0 ? void 0 : _a.remove();
+    (_b = $('#pause')) === null || _b === void 0 ? void 0 : _b.remove();
+    (_c = $('#splitblock')) === null || _c === void 0 ? void 0 : _c.remove();
+    var el = document.createElement('div');
+    el.id = 'lockout';
+    el.className = 'pointer-events-auto fixed inset-0 z-[99] flex items-center justify-center bg-slate-950 p-6 text-center';
+    el.innerHTML = "<div class=\"enter max-w-md\"><div class=\"mx-auto mb-6 grid h-24 w-24 place-items-center rounded-full bg-emerald-500/15 text-emerald-300\">".concat(ic('check-circle-2', 'w-12 h-12'), "</div>\n    <h1 class=\"text-3xl font-extrabold text-white\">Ujian selesai</h1><p class=\"mt-3 text-slate-300\">Terima kasih, ").concat(esc(S.user.nama), ". ").concat(queued ? 'Ujian Anda sudah diakhiri.' : 'Pengerjaan Anda telah dicatat.', "</p>").concat(queued ? '<p id="outstat" class="mt-3 rounded-lg bg-amber-500/15 p-3 text-sm text-amber-200">Koneksi bermasalah. Data akhir ujian tersimpan di perangkat dan akan dikirim otomatis. Jangan tutup halaman ini sampai muncul “Terkirim ✓”.</p>' : '', "\n    <button id=\"lockout-out\" class=\"btn btn-green mt-8\">").concat(ic('log-out', 'w-4 h-4'), " Keluar</button></div>");
+    $('#layer').appendChild(el);
+    icons();
+    $('#lockout-out').onclick = function () { return logout(true); };
+    if (queued)
+        setTimeout(flushOutbox, 3000);
+}
+function timeUp() { showLockout('time'); }
+var A = { tab: 'exam', edit: null, filter: '', sessions: [], logs: [], guru: '', kq: '' };
+/* ---- filter guru & kelas (panel admin) ---- */
+function guruDefault() { var u = S.user || {}; return (u.wildcard || u.all) ? 'all' : 'me'; }
+function guruNow() { return A.guru || guruDefault(); }
+function guruOptions() {
+    var u = S.user || {}, names = {}, order = [];
+    (S.gurus || []).forEach(function (g) { if (!names[g.username]) { names[g.username] = g.nama || g.username; order.push(g.username); } });
+    S.exams.forEach(function (e) { if (e.guru && !names[e.guru]) { names[e.guru] = e.guruNama || e.guru; order.push(e.guru); } });
+    var opts = [['all', 'Semua guru'], ['me', 'Milik saya (+ tanpa guru)']];
+    order.forEach(function (k) { if (k !== u.username) opts.push([k, names[k]]); });
+    return opts;
+}
+function guruSelectHtml(id) {
+    var cur = guruNow();
+    return '<select id="' + id + '" class="input !w-auto !py-2 text-sm" title="Filter guru">' + guruOptions().map(function (o) { return '<option value="' + esc(o[0]) + '"' + (cur === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
+}
+function examsByGuru() {
+    var g = guruNow(), u = S.user || {};
+    return S.exams.filter(function (e) { return g === 'all' ? true : g === 'me' ? (!e.guru || e.guru === u.username) : e.guru === g; });
+}
+function examsFiltered() {
+    var q = (A.kq || '').toLowerCase();
+    return examsByGuru().filter(function (e) { return !q || (e.kelas || 'semua kelas').toLowerCase().indexOf(q) > -1 || (e.name || '').toLowerCase().indexOf(q) > -1; });
+}
+function kelasCell(e) { return e.kelas ? esc(e.kelas) : '<span class="text-slate-500">Semua kelas</span>'; }
+function guruCell(e) {
+    var n = e.guruNama || e.guru;
+    return n ? esc(n) + (e.mine ? ' <span class="badge b-indigo">saya</span>' : '') : '<span class="text-slate-500">\u2014</span>';
+}
+function disableForeign(tb) {
+    tb.querySelectorAll('[data-edit],[data-del]').forEach(function (b) {
+        var id = b.dataset.edit || b.dataset.del, ex = S.exams.find(function (e) { return e.id === id; });
+        if (ex && ex.canEdit === false) { b.disabled = true; b.title = 'Ujian milik guru lain'; b.style.opacity = '.35'; b.style.pointerEvents = 'none'; }
+    });
+}
+function bindExamFilters() {
+    var g = $('#gf'), q = $('#kq');
+    if (g) g.onchange = function (e) { A.guru = e.target.value; drawExamRows(); icons(); };
+    if (q) q.oninput = function (e) { A.kq = e.target.value.trim(); drawExamRows(); icons(); };
+}
+function examExtraFields(e) {
+    var u = S.user || {}, all = u.wildcard || u.all;
+    var kelas = '<div><label class="lbl">Kelas peserta</label><input id="e_kelas" class="input" placeholder="Kosong = semua kelas. Contoh: XII IPA 1, XII IPA 2  atau  XII*" value="' + esc(e.kelas || '') + '"><div class="mt-1 text-xs text-slate-500">Pisahkan beberapa kelas dengan koma. Tanda * di akhir = semua kelas yang diawali kata itu (XII* = semua kelas XII, bukan XI).</div></div>';
+    var guru;
+    if (all) {
+        var list = [[u.username, (u.nama || u.username) + ' (saya)']].concat(guruOptions().filter(function (o) { return o[0] !== 'all' && o[0] !== 'me'; })), cur = e.guru || u.username;
+        if (!list.some(function (o) { return o[0] === cur; })) list.push([cur, e.guruNama || cur]);
+        guru = '<div><label class="lbl">Guru pengampu</label><select id="e_guru" class="input">' + list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (cur === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
+    } else {
+        guru = '<div><label class="lbl">Guru pengampu</label><input class="input" readonly value="' + esc(e.guruNama || (e.guru && e.guru !== u.username ? e.guru : (u.nama || u.username))) + '"></div>';
+    }
+    return kelas + guru;
+}
+function viewAdmin() {
+    clearTimers();
+    document.body.classList.remove('in-exam');
+    var u = S.user;
+    app.innerHTML = "<div class=\"mx-auto min-h-screen max-w-6xl px-5 py-6\">\n    <header class=\"mb-6 flex flex-wrap items-center justify-between gap-3\">".concat(brand('Admin'), "\n      <div class=\"flex items-center gap-3\"><div class=\"text-right text-xs\"><div class=\"font-bold text-white\">").concat(esc(u.nama), "</div><div class=\"text-slate-400\">").concat(esc(u.school), "</div></div><button id=\"out\" class=\"btn btn-ghost text-sm\">").concat(ic('log-out', 'w-4 h-4'), " Keluar</button></div></header>\n    <nav class=\"mb-6 flex gap-2 overflow-x-auto\">").concat([['exam', 'settings-2', 'Pengaturan ujian'], ['monitor', 'activity', 'Monitoring real-time'], ['log', 'scroll-text', 'Log pelanggaran']].map(function (t) { return "<button data-tab=\"".concat(t[0], "\" class=\"btn ").concat(A.tab === t[0] ? 'btn-primary' : 'btn-ghost', " whitespace-nowrap text-sm\">").concat(ic(t[1], 'w-4 h-4'), " ").concat(t[2], "</button>"); }).join(''), "</nav>\n    <div id=\"panel\" class=\"enter\"></div></div>");
+    $('#out').onclick = function () { return logout(); };
+    app.querySelectorAll('[data-tab]').forEach(function (b) { return b.onclick = function () { A.tab = b.dataset.tab; viewAdmin(); icons(); }; });
+    ({ exam: panelExam, monitor: panelMonitor, log: panelLog })[A.tab]();
+}
+function panelExam() {
+    var _this = this;
+    var u = S.user, e = A.edit || { id: '', school: u.wildcard ? '' : u.school, name: '', link: '', max: 3, duration: 90, status: 'Aktif', kelas: '', guru: '' };
+    $('#panel').innerHTML = "<div class=\"grid gap-6 lg:grid-cols-5\">\n    <form id=\"f\" class=\"glass glow rounded-3xl p-6 lg:col-span-2\"><h3 class=\"mb-4 flex items-center gap-2 font-bold text-white\">".concat(ic(e.id ? 'pencil' : 'plus-circle', 'w-5 h-5 text-indigo-300'), " ").concat(e.id ? 'Ubah ujian' : 'Ujian baru', "</h3>\n      <div id=\"err\" class=\"mb-3 hidden items-start gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200\"></div>\n      <div class=\"space-y-3.5\">\n        <div><label class=\"lbl\">Nama sekolah</label><input id=\"e_school\" list=\"sch\" class=\"input\" value=\"").concat(esc(e.school), "\" ").concat(u.wildcard ? '' : 'readonly', "><datalist id=\"sch\">").concat(S.schools.map(function (s) { return "<option value=\"".concat(esc(s), "\">"); }).join(''), "</datalist></div>\n        <div><label class=\"lbl\">Nama ujian</label><input id=\"e_name\" class=\"input\" placeholder=\"PAS Informatika Kelas 12\" value=\"").concat(esc(e.name), "\"></div>\n        ", examExtraFields(e), "<div><label class=\"lbl\">Link Google Form (URL atau kode iframe)</label><textarea id=\"e_link\" rows=\"2\" class=\"input\" placeholder=\"https://docs.google.com/forms/d/e/\u2026/viewform\">").concat(esc(e.link), "</textarea></div>\n        <div class=\"grid grid-cols-2 gap-3\"><div><label class=\"lbl\">Batas pelanggaran</label><input id=\"e_max\" type=\"number\" min=\"1\" max=\"50\" class=\"input\" value=\"").concat(e.max, "\"></div><div><label class=\"lbl\">Durasi (menit)</label><input id=\"e_dur\" type=\"number\" min=\"1\" max=\"600\" class=\"input\" value=\"").concat(e.duration, "\"></div></div>\n        <div><label class=\"lbl\">Status</label><select id=\"e_status\" class=\"input\"><option ").concat(e.status === 'Aktif' ? 'selected' : '', ">Aktif</option><option ").concat(e.status === 'Nonaktif' ? 'selected' : '', ">Nonaktif</option></select></div>\n      </div>\n      <div class=\"mt-5 flex gap-2\"><button class=\"btn btn-primary flex-1\" id=\"save\">").concat(ic('save', 'w-4 h-4'), " Simpan & sinkronkan</button>").concat(e.id ? "<button type=\"button\" id=\"cancel\" class=\"btn btn-ghost\">Batal</button>" : '', "</div>\n      <p class=\"mt-3 text-xs text-slate-500\">Perubahan langsung ditulis ke sheet \u201CPengaturan Ujian\u201D.<br><b>Agar formulir bisa diisi di dalam aplikasi:</b> di Google Form buka Settings \u2192 Responses, pada <b>Collect email addresses</b> pilih \u201CDo not collect\u201D atau \u201CResponder input\u201D (jangan \u201CVerified\u201D), matikan <b>Limit to 1 response</b> dan <b>Restrict to users in\u2026</b>. Link boleh berupa link isi-otomatis (Get pre-filled link) yang memakai <code>{nama}</code> <code>{nomor}</code> <code>{kelas}</code> <code>{sekolah}</code> <code>{email}</code>; kolom email otomatis terisi bila memakai \u201CResponder input\u201D.</p></form>\n    <section class=\"glass rounded-3xl p-6 lg:col-span-3\"><div class=\"mb-4 flex items-center justify-between\"><h3 class=\"font-bold text-white\">Daftar ujian</h3><button id=\"rl\" class=\"btn btn-ghost px-3 py-1.5 text-xs\">").concat(ic('refresh-cw', 'w-3.5 h-3.5'), " Muat ulang</button></div>\n      <div class=\"mb-3 flex flex-wrap gap-2\">", guruSelectHtml('gf'), "<input id=\"kq\" class=\"input !w-auto min-w-[12rem] flex-1 !py-2 text-sm\" placeholder=\"Cari kelas / nama ujian\u2026\" value=\"", esc(A.kq || ''), "\"></div>\n      <div class=\"overflow-x-auto\"><table class=\"tbl\"><thead><tr><th>Ujian</th><th>Kelas</th><th>Guru</th><th>Batas</th><th>Durasi</th><th>Status</th><th></th></tr></thead><tbody id=\"exrows\"></tbody></table></div></section></div>");
+    drawExamRows();
+    icons();
+    $('#cancel') && ($('#cancel').onclick = function () { A.edit = null; panelExam(); icons(); });
+    bindExamFilters();
+    $('#rl').onclick = function () { return __awaiter(_this, void 0, void 0, function () { var _a, e_17; return __generator(this, function (_b) {
+        switch (_b.label) {
+            case 0:
+                _b.trys.push([0, 2, , 3]);
+                _a = S;
+                return [4, api('getExams')];
+            case 1:
+                _a.exams = (_b.sent()).exams;
+                drawExamRows();
+                icons();
+                toast('Data dimuat ulang dari Google Sheets.', 'ok');
+                return [3, 3];
+            case 2:
+                e_17 = _b.sent();
+                toast(e_17.message, 'err');
+                return [3, 3];
+            case 3: return [2];
+        }
+    }); }); };
+    $('#f').onsubmit = function (ev) { return __awaiter(_this, void 0, void 0, function () {
+        var b, exam, r, er_1;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    ev.preventDefault();
+                    setErr('');
+                    b = $('#save');
+                    b.disabled = true;
+                    exam = { id: e.id, school: $('#e_school').value.trim(), name: $('#e_name').value.trim(), link: $('#e_link').value.trim(), max: $('#e_max').value, duration: $('#e_dur').value, status: $('#e_status').value, kelas: $('#e_kelas').value.trim(), guru: $('#e_guru') ? $('#e_guru').value : '' };
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 3, , 4]);
+                    return [4, api('saveExam', { exam: exam })];
+                case 2:
+                    r = _a.sent();
+                    S.exams = r.exams;
+                    A.edit = null;
+                    toast('Tersimpan & tersinkron ke Google Sheets.', 'ok');
+                    panelExam();
+                    icons();
+                    return [3, 4];
+                case 3:
+                    er_1 = _a.sent();
+                    setErr(er_1.message);
+                    b.disabled = false;
+                    return [3, 4];
+                case 4: return [2];
+            }
+        });
+    }); };
+}
+function drawExamRows() {
+    var _this = this;
+    var tb = $('#exrows');
+    if (!tb)
+        return;
+    tb.innerHTML = examsFiltered().length ? examsFiltered().map(function (e) { return "<tr><td><div class=\"font-semibold text-white\">".concat(esc(e.name), "</div><div class=\"text-xs text-slate-500\">").concat(esc(e.id), " \u00B7 ").concat(esc(e.school), "</div></td><td>").concat(kelasCell(e), "</td><td>").concat(guruCell(e), "</td><td>").concat(e.max, "\u00D7</td><td>").concat(e.duration, "\u2032</td>\n    <td><span class=\"badge ").concat(e.status === 'Aktif' ? 'b-green' : 'b-slate', "\">").concat(e.status, "</span></td>\n    <td class=\"whitespace-nowrap text-right\"><button data-edit=\"").concat(esc(e.id), "\" class=\"btn btn-ghost px-2.5 py-1.5 text-xs\">").concat(ic('pencil', 'w-3.5 h-3.5'), "</button> <button data-del=\"").concat(esc(e.id), "\" class=\"btn btn-ghost px-2.5 py-1.5 text-xs text-red-300\">").concat(ic('trash-2', 'w-3.5 h-3.5'), "</button></td></tr>"); }).join('')
+        : "<tr><td colspan=\"7\" class=\"py-8 text-center text-slate-500\">Belum ada ujian. Buat ujian pertama di formulir sebelah kiri.</td></tr>";
+    disableForeign(tb);
+    tb.querySelectorAll('[data-edit]').forEach(function (b) { return b.onclick = function () { A.edit = S.exams.find(function (e) { return e.id === b.dataset.edit; }); panelExam(); icons(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
+    tb.querySelectorAll('[data-del]').forEach(function (b) { return b.onclick = function () {
+        var ex = S.exams.find(function (e) { return e.id === b.dataset.del; });
+        modal({ title: 'Hapus ujian?', icon: 'trash-2', tone: 'red', body: "\u201C".concat(esc(ex.name), "\u201D akan dihapus dari Google Sheets. Data sesi & log tetap tersimpan."),
+            actions: [{ label: 'Batal' }, { label: 'Hapus', cls: 'btn-red', fn: function () { return __awaiter(_this, void 0, void 0, function () { var _a, e_18; return __generator(this, function (_b) {
+                        switch (_b.label) {
+                            case 0:
+                                _b.trys.push([0, 2, , 3]);
+                                _a = S;
+                                return [4, api('deleteExam', { id: ex.id })];
+                            case 1:
+                                _a.exams = (_b.sent()).exams;
+                                drawExamRows();
+                                icons();
+                                toast('Ujian dihapus.', 'ok');
+                                return [3, 3];
+                            case 2:
+                                e_18 = _b.sent();
+                                toast(e_18.message, 'err');
+                                return [3, 3];
+                            case 3: return [2];
+                        }
+                    }); }); } }] });
+    }; });
+}
+function panelMonitor() {
+    $('#panel').innerHTML = "<div class=\"mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4\" id=\"stats\"></div>\n    <section class=\"glass rounded-3xl p-6\"><div class=\"mb-4 flex flex-wrap items-center justify-between gap-3\"><h3 class=\"flex items-center gap-2 font-bold text-white\"><span class=\"pulse\"></span> Monitoring real-time</h3>\n      <div class=\"flex flex-wrap gap-2\">".concat(guruSelectHtml('gf'), "<select id=\"flt\" class=\"input !w-auto !py-2 text-sm\"><option value=\"\">Semua ujian</option>").concat(examsByGuru().map(function (e) { return "<option value=\"".concat(esc(e.id), "\" ").concat(A.filter === e.id ? 'selected' : '', ">").concat(esc(e.name), " \u2014 ").concat(esc(e.school), "</option>"); }).join(''), "</select>\n      <button id=\"unlockAll\" class=\"btn btn-green px-3 text-xs\">").concat(ic('lock-open', 'w-3.5 h-3.5'), " Buka semua kunci</button><button id=\"delAllSes\" class=\"btn btn-ghost px-3 text-xs text-red-300\" title=\"Hapus semua sesi sesuai filter\">").concat(ic('trash-2', 'w-3.5 h-3.5'), " Hapus semua</button><button id=\"rl\" class=\"btn btn-ghost px-3 text-xs\">").concat(ic('refresh-cw', 'w-3.5 h-3.5'), "</button></div></div>\n    <div class=\"mb-3 flex flex-wrap gap-2\"><input id=\"q\" class=\"input !w-auto min-w-[12rem] flex-1 !py-2 text-sm\" placeholder=\"Cari nama / nomor peserta\u2026\" value=\"").concat(esc(A.q || ''), "\"><select id=\"stf\" class=\"input !w-auto !py-2 text-sm\"><option value=\"\">Semua status</option><option>Sedang Mengerjakan</option><option>Terkunci</option><option>Selesai</option></select></div>\n    <div class=\"overflow-x-auto\"><table class=\"tbl\"><thead><tr><th>Siswa</th><th>Kelas</th><th>Ujian</th><th>Pelanggaran</th><th>Status</th><th>Aktif terakhir</th><th>Sisa waktu</th><th></th></tr></thead><tbody id=\"mrows\"></tbody></table></div><div id=\"more\" class=\"mt-3 text-center\"></div></section>");
+    A.limit = 100;
+    A.stf = A.stf || '';
+    var qt;
+    $('#q').oninput = function (e) { clearTimeout(qt); qt = setTimeout(function () { A.q = e.target.value.trim().toLowerCase(); A.limit = 100; drawMonitor(); }, 250); };
+    $('#stf').value = A.stf;
+    $('#stf').onchange = function (e) { A.stf = e.target.value; A.limit = 100; drawMonitor(); };
+    $('#flt').onchange = function (e) { A.filter = e.target.value; loadMonitor(); };
+    $('#gf').onchange = function (e) { A.guru = e.target.value; A.filter = ''; viewAdmin(); icons(); };
+    $('#rl').onclick = loadMonitor;
+    $('#unlockAll').onclick = function () { return unlockModal({ all: true }); };
+    $('#delAllSes').onclick = function () {
+        modal({
+            title: 'Hapus semua sesi?', icon: 'trash-2', tone: 'red',
+            body: 'Semua data sesi peserta yang tampil sesuai filter guru/ujian saat ini akan dihapus permanen dari Monitoring dan Google Sheets. Siswa yang dihapus sesinya bisa memulai ujian dari awal lagi.',
+            actions: [{ label: 'Batal' }, { label: 'Hapus semua', cls: 'btn-red', fn: function () {
+                api('deleteSession', { op: 'deleteAll', examId: A.filter || undefined, guru: guruNow() })
+                    .then(function (r) {
+                        toast(r.deleted + ' sesi dihapus' + (r.skipped ? ' (' + r.skipped + ' milik guru lain dilewati)' : '') + '.', 'ok');
+                        loadMonitor();
+                    })
+                    .catch(function (e) { toast(e.message, 'err'); });
+            } }]
+        });
+    };
+    loadMonitor();
+    icons();
+    timers.push(setInterval(function () { if (!document.hidden)
+        loadMonitor(); }, CONFIG.MONITOR_MS));
+}
+function loadMonitor() {
+    return __awaiter(this, void 0, void 0, function () {
+        var r, e_19;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    _a.trys.push([0, 2, , 3]);
+                    return [4, api('getMonitor', { examId: A.filter || undefined, guru: guruNow() })];
+                case 1:
+                    r = _a.sent();
+                    A.sessions = r.sessions;
+                    A.serverNow = r.serverNow;
+                    drawMonitor();
+                    return [3, 3];
+                case 2:
+                    e_19 = _a.sent();
+                    if (Date.now() - (A.errAt || 0) > 30000) {
+                        A.errAt = Date.now();
+                        toast(e_19.message, 'err');
+                    }
+                    return [3, 3];
+                case 3: return [2];
+            }
+        });
+    });
+}
+function drawMonitor() {
+    var _this = this;
+    var L = A.sessions, tb = $('#mrows');
+    if (!tb)
+        return;
+    var F = L.filter(function (s) { return (!A.stf || s.status === A.stf) && (!A.q || (s.nama + ' ' + s.nomor).toLowerCase().includes(A.q)); }), V = F.slice(0, A.limit || 100);
+    var c = { run: L.filter(function (s) { return s.status === 'Sedang Mengerjakan'; }).length, lock: L.filter(function (s) { return s.status === 'Terkunci'; }).length, done: L.filter(function (s) { return s.status === 'Selesai'; }).length };
+    $('#stats').innerHTML = [['Total peserta', L.length, 'users', 'text-slate-200'], ['Mengerjakan', c.run, 'pencil-line', 'text-indigo-300'], ['Terkunci', c.lock, 'lock', 'text-red-300'], ['Selesai', c.done, 'check-circle-2', 'text-emerald-300']]
+        .map(function (x) { return "<div class=\"glass rounded-2xl p-4\"><div class=\"flex items-center gap-2 text-xs text-slate-400\">".concat(ic(x[2], 'w-4 h-4'), " ").concat(x[0], "</div><div class=\"mt-1 text-3xl font-extrabold ").concat(x[3], "\">").concat(x[1], "</div></div>"); }).join('');
+    tb.innerHTML = V.length ? V.map(function (s) {
+        var b = s.status === 'Terkunci' ? 'b-red' : s.status === 'Selesai' ? 'b-green' : 'b-indigo';
+        return "<tr><td><div class=\"flex items-center gap-2\"><span class=\"dot\" style=\"background:".concat(s.online ? '#10B981' : '#64748B', "\"></span><div><div class=\"font-semibold text-white\">").concat(esc(s.nama), "</div><div class=\"text-xs text-slate-500\">").concat(esc(s.nomor)).concat(s.school ? ' · ' + esc(s.school) : '', "</div></div></div></td>\n      <td>").concat(esc(s.kelas), "</td><td class=\"max-w-[12rem] truncate\">").concat(esc(s.examName), "</td><td><span class=\"badge ").concat(s.violations ? 'b-red' : 'b-slate', "\">").concat(s.violations, "</span></td>\n      <td><span class=\"badge ").concat(b, "\">").concat(esc(s.status), "</span>").concat(s.note ? "<div class=\"mt-0.5 max-w-[14rem] truncate text-[11px] text-slate-500\" title=\"".concat(esc(s.note), "\">").concat(esc(s.note), "</div>") : '', "</td><td class=\"text-slate-400\">").concat(fmtClock(s.last), "</td><td class=\"whitespace-nowrap tabular-nums ").concat(s.end - A.serverNow <= 0 ? 'text-red-300' : 'text-slate-300', "\">").concat(remain(s), "</td>\n      <td class=\"whitespace-nowrap text-right\">").concat(s.status !== 'Sedang Mengerjakan' ? "<button data-op=\"unlock\" data-id=\"".concat(s.id, "\" class=\"btn ").concat(s.status === 'Terkunci' ? 'btn-green' : 'btn-ghost', " px-2.5 py-1.5 text-xs\">").concat(s.status === 'Terkunci' ? 'Buka kunci' : 'Buka lagi', "</button>") : '', "\n        ").concat(s.status === 'Sedang Mengerjakan' ? "<button data-op=\"lock\" data-id=\"".concat(s.id, "\" class=\"btn btn-ghost px-2.5 py-1.5 text-xs text-red-300\">Kunci</button><button data-op=\"finish\" data-id=\"").concat(s.id, "\" class=\"btn btn-ghost px-2.5 py-1.5 text-xs\">Selesai</button>") : '', "\n        <button data-log=\"").concat(s.id, "\" class=\"btn btn-ghost px-2.5 py-1.5 text-xs\" title=\"Lihat log\">Log</button> <button data-delses=\"").concat(s.id, "\" class=\"btn btn-ghost px-2.5 py-1.5 text-xs text-red-300\" title=\"Hapus sesi\">").concat(ic('trash-2', 'w-3.5 h-3.5'), "</button></td></tr>");
+    }).join('') : "<tr><td colspan=\"8\" class=\"py-10 text-center text-slate-500\">".concat(L.length ? 'Tidak ada hasil untuk filter ini.' : 'Belum ada siswa yang memulai ujian.', "</td></tr>");
+    var more = $('#more');
+    if (more) {
+        more.innerHTML = F.length > V.length ? "<button id=\"moreb\" class=\"btn btn-ghost text-sm\">Tampilkan 100 lagi (".concat(V.length, " dari ").concat(F.length, ")</button>") : (F.length > 100 ? "<span class=\"text-xs text-slate-500\">Menampilkan semua ".concat(F.length, " peserta</span>") : '');
+        var mb = $('#moreb');
+        if (mb)
+            mb.onclick = function () { A.limit += 100; drawMonitor(); };
+    }
+    tb.querySelectorAll('[data-op]').forEach(function (b) { return b.onclick = function () { return __awaiter(_this, void 0, void 0, function () {
+        var s, names, e_20;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    if (b.dataset.op === 'unlock') {
+                        s = A.sessions.find(function (x) { return x.id === b.dataset.id; });
+                        return [2, unlockModal({ id: s.id, nama: s.nama })];
+                    }
+                    names = { lock: 'Kunci', finish: 'Selesaikan' };
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 3, , 4]);
+                    return [4, api('resetSession', { sessionId: b.dataset.id, op: b.dataset.op })];
+                case 2:
+                    _a.sent();
+                    toast(names[b.dataset.op] + ' berhasil.', 'ok');
+                    loadMonitor();
+                    return [3, 4];
+                case 3:
+                    e_20 = _a.sent();
+                    toast(e_20.message, 'err');
+                    return [3, 4];
+                case 4: return [2];
+            }
+        });
+    }); }; });
+    tb.querySelectorAll('[data-log]').forEach(function (b) { return b.onclick = function () { A.tab = 'log'; A.logSid = b.dataset.log; viewAdmin(); icons(); }; });
+    tb.querySelectorAll('[data-delses]').forEach(function (b) {
+        b.onclick = function () {
+            var s = A.sessions.find(function (x) { return x.id === b.dataset.delses; });
+            if (!s) return;
+            modal({
+                title: 'Hapus sesi peserta?', icon: 'trash-2', tone: 'red',
+                body: 'Sesi milik <b>' + esc(s.nama) + '</b> (' + esc(s.nomor) + ') pada ujian <b>' + esc(s.examName) + '</b> akan dihapus dari Monitoring dan Google Sheets.',
+                actions: [{ label: 'Batal' }, { label: 'Hapus', cls: 'btn-red', fn: function () {
+                    api('deleteSession', { sessionId: s.id })
+                        .then(function () { toast('Sesi dihapus.', 'ok'); loadMonitor(); })
+                        .catch(function (e) { toast(e.message, 'err'); });
+                } }]
+            });
+        };
+    });
+    icons();
+}
+function remain(s) {
+    if (s.status === 'Selesai')
+        return '-';
+    var left = (s.end - (A.serverNow || Date.now())) / 1000;
+    return left <= 0 ? 'Habis' : fmtTime(left);
+}
+function unlockModal(_a) {
+    var _this = this;
+    var id = _a.id, nama = _a.nama, all = _a.all;
+    modal({
+        title: all ? 'Buka semua kunci?' : 'Buka kunci ' + nama + '?', icon: 'lock-open', tone: 'green',
+        body: "<div class=\"mt-3 space-y-3\"><div><label class=\"lbl\">Tambah waktu (menit)</label><input id=\"u_extra\" type=\"number\" min=\"0\" max=\"240\" value=\"0\" class=\"input\"></div>\n      <label class=\"flex cursor-pointer items-start gap-2 text-sm\"><input id=\"u_reset\" type=\"checkbox\" checked class=\"mt-1 h-4 w-4 accent-emerald-500\"> Reset hitungan pelanggaran ke 0</label>\n      <p class=\"text-xs text-slate-400\">Jika tidak direset, siswa hanya punya 1 kesempatan lagi sebelum terkunci kembali. Jika sisa waktu siswa sudah habis, isi tambah waktu minimal 1 menit.</p></div>",
+        actions: [{ label: 'Batal' }, { label: 'Buka kunci', cls: 'btn-green', fn: function () { return __awaiter(_this, void 0, void 0, function () {
+                    var extraMinutes, resetViolations, r, e_21;
+                    return __generator(this, function (_a) {
+                        switch (_a.label) {
+                            case 0:
+                                extraMinutes = +$('#u_extra').value || 0, resetViolations = $('#u_reset').checked;
+                                _a.label = 1;
+                            case 1:
+                                _a.trys.push([1, 3, , 4]);
+                                return [4, api('resetSession', all ? { op: 'unlockAll', examId: A.filter || undefined, extraMinutes: extraMinutes, resetViolations: resetViolations } : { op: 'unlock', sessionId: id, extraMinutes: extraMinutes, resetViolations: resetViolations })];
+                            case 2:
+                                r = _a.sent();
+                                toast(all ? r.unlocked + ' siswa dibuka kuncinya' + (r.skipped ? ', ' + r.skipped + ' dilewati (waktu habis, tambah menit)' : '') + '.' : 'Kunci dibuka. Layar siswa akan lanjut otomatis dalam beberapa detik.', 'ok', 6000);
+                                loadMonitor();
+                                return [3, 4];
+                            case 3:
+                                e_21 = _a.sent();
+                                toast(e_21.message, 'err', 6000);
+                                return [3, 4];
+                            case 4: return [2];
+                        }
+                    });
+                }); } }]
+    });
+}
+function panelLog() {
+    return __awaiter(this, void 0, void 0, function () {
+        var r, e_22;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    $('#panel').innerHTML = "<section class=\"glass rounded-3xl p-6\"><div class=\"mb-4 flex flex-wrap items-center justify-between gap-2\"><h3 class=\"font-bold text-white\">Log pelanggaran ".concat(A.logSid ? '<span class="badge b-indigo ml-2">sesi ' + esc(A.logSid) + '</span>' : '', "</h3><div class=\"flex flex-wrap items-center gap-2\">").concat(guruSelectHtml('gf'), "").concat(A.logSid ? "<button id=\"all\" class=\"btn btn-ghost px-3 py-1.5 text-xs\">Tampilkan semua</button>" : '', "<button id=\"delAllLog\" class=\"btn btn-ghost px-3 py-1.5 text-xs text-red-300\">").concat(ic('trash-2', 'w-3.5 h-3.5'), " ").concat(A.logSid ? 'Hapus log sesi ini' : 'Hapus semua log', "</button></div></div>\n    <div class=\"overflow-x-auto\"><table class=\"tbl\"><thead><tr><th>Waktu</th><th>Siswa</th><th>Jenis</th><th>Detail</th><th>Ke-</th><th></th></tr></thead><tbody id=\"lrows\"><tr><td colspan=\"6\" class=\"py-8 text-center text-slate-500\">Memuat\u2026</td></tr></tbody></table></div></section>");
+                    $('#all') && ($('#all').onclick = function () { A.logSid = null; viewAdmin(); icons(); });
+                    $('#gf').onchange = function (e) { A.guru = e.target.value; viewAdmin(); icons(); };
+                    $('#delAllLog').onclick = function () {
+                        modal({
+                            title: A.logSid ? 'Hapus log sesi ini?' : 'Hapus semua log pelanggaran?', icon: 'trash-2', tone: 'red',
+                            body: A.logSid ? 'Semua catatan pelanggaran untuk sesi <b>' + esc(A.logSid) + '</b> akan dihapus permanen.' : 'Semua catatan pelanggaran sesuai filter guru saat ini akan dihapus permanen dari Google Sheets.',
+                            actions: [{ label: 'Batal' }, { label: 'Hapus', cls: 'btn-red', fn: function () {
+                                api('deleteLogs', { op: 'deleteAll', sessionId: A.logSid || undefined, guru: guruNow() })
+                                    .then(function (res) {
+                                        toast(res.deleted + ' log dihapus' + (res.skipped ? ' (' + res.skipped + ' milik guru lain dilewati)' : '') + '.', 'ok');
+                                        panelLog();
+                                    })
+                                    .catch(function (err) { toast(err.message, 'err'); });
+                            } }]
+                        });
+                    };
+                    icons();
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 3, , 4]);
+                    return [4, api('getLogs', { sessionId: A.logSid || undefined, guru: guruNow() })];
+                case 2:
+                    r = _a.sent();
+                    A.logs = r.logs || [];
+                    $('#lrows').innerHTML = A.logs.length ? A.logs.map(function (l, i) {
+                        return "<tr><td class=\"whitespace-nowrap text-slate-400\">".concat(l.time ? new Date(l.time).toLocaleString('id-ID') : '-', "</td><td><div class=\"font-semibold text-white\">").concat(esc(l.nama), "</div><div class=\"text-xs text-slate-500\">").concat(esc(l.nomor), "</div></td><td><span class=\"badge b-red\">").concat(esc(l.type), "</span></td><td>").concat(esc(l.detail), "</td><td>").concat(esc(l.n), "</td><td class=\"whitespace-nowrap text-right\"><button data-dellog=\"").concat(i, "\" class=\"btn btn-ghost px-2.5 py-1.5 text-xs text-red-300\" title=\"Hapus log\">").concat(ic('trash-2', 'w-3.5 h-3.5'), "</button></td></tr>");
+                    }).join('')
+                        : "<tr><td colspan=\"6\" class=\"py-8 text-center text-slate-500\">Belum ada pelanggaran tercatat.</td></tr>";
+                    $('#lrows').querySelectorAll('[data-dellog]').forEach(function (b) {
+                        b.onclick = function () {
+                            var l = A.logs[+b.dataset.dellog];
+                            if (!l) return;
+                            modal({
+                                title: 'Hapus catatan log?', icon: 'trash-2', tone: 'red',
+                                body: 'Hapus log pelanggaran <b>' + esc(l.type) + '</b> milik <b>' + esc(l.nama) + '</b>?',
+                                actions: [{ label: 'Batal' }, { label: 'Hapus', cls: 'btn-red', fn: function () {
+                                    api('deleteLogs', { sessionId: l.sessionId, time: l.time, n: l.n })
+                                        .then(function () { toast('Log dihapus.', 'ok'); panelLog(); })
+                                        .catch(function (err) { toast(err.message, 'err'); });
+                                } }]
+                            });
+                        };
+                    });
+                    icons();
+                    return [3, 4];
+                case 3:
+                    e_22 = _a.sent();
+                    $('#lrows').innerHTML = "<tr><td colspan=\"6\" class=\"py-8 text-center text-red-300\">".concat(esc(e_22.message), "</td></tr>");
+                    return [3, 4];
+                case 4: return [2];
+            }
+        });
+    });
+}
+function mockApi(a, p) {
+    return __awaiter(this, void 0, void 0, function () {
+        var K, db, save, now, students, tok, me, mk, st, expire, sess, adminExams, out, s, u, u, u_1, u_2, e_23, s, s_1, s_2, e, s, e, row_1, i, extra_1, reset_1, unlockOne_1, ok_1, sk_1, s;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0: return [4, sleep(220)];
+                case 1:
+                    _a.sent();
+                    K = 'cbt_demo';
+                    db = JSON.parse(localStorage.getItem(K) || 'null') || {
+                        exams: [{ id: 'UJ-DEMO', school: 'SMA NUGRAHA BANDUNG', name: 'PAS Informatika Kelas 12', max: 3, duration: 60, status: 'Aktif',
+                                link: 'data:text/html;charset=utf-8,' + encodeURIComponent('<body style="font-family:sans-serif;padding:40px;background:#f4f0ff"><h2>Formulir Demo</h2><p>Di sini Google Form Anda akan tampil.</p><p>1. Apa kepanjangan CPU?</p><input style="padding:8px;width:300px"></body>') }],
+                        sessions: [], logs: []
+                    };
+                    save = function () { return localStorage.setItem(K, JSON.stringify(db)); };
+                    now = Date.now();
+                    students = [{ school: 'SMA NUGRAHA BANDUNG', nomor: '1001', nama: 'Budi Santoso', kelas: 'XII IPA 1', pw: '123456' }, { school: 'SMA Nusantara', nomor: '2001', nama: 'Sari Dewi', kelas: 'XII IPS 2', pw: '123456' }];
+                    tok = p.token || S.token || '';
+                    me = function () { try {
+                        return JSON.parse(atob(tok.split('.')[1]));
+                    }
+                    catch (e) {
+                        throw new Error('Sesi login berakhir. Silakan login ulang.');
+                    } };
+                    mk = function (u) { return 'T.' + btoa(JSON.stringify(u)); };
+                    st = function (s) { return ({ id: s.id, status: s.status, violations: s.violations, max: (db.exams.find(function (e) { return e.id === s.examId; }) || {}).max || 3, endsAt: s.end, serverNow: Date.now(), note: s.note }); };
+                    expire = function (s) { if (s.status === 'Sedang Mengerjakan' && now > s.end + 3000) {
+                        s.status = 'Selesai';
+                        s.note = 'Waktu habis';
+                    } };
+                    sess = function (id) { var s = db.sessions.find(function (x) { return x.id === id; }); if (!s)
+                        throw new Error('Sesi tidak ditemukan.'); expire(s); return s; };
+                    adminExams = function (u) { return db.exams.filter(function (e) { return u.wildcard || e.school === u.school; }); };
+                    switch (a) {
+                        case 'getSchools':
+                            out = { schools: ['SMA NUGRAHA BANDUNG', 'SMA Nusantara'] };
+                            break;
+                        case 'loginSiswa': {
+                            s = students.find(function (x) { return x.school === p.school && x.nomor === p.nomor && x.pw === p.password; });
+                            if (!s)
+                                throw new Error('Nomor peserta atau password salah.');
+                            u = { role: 'siswa', school: s.school, nomor: s.nomor, nama: s.nama, kelas: s.kelas };
+                            S.token = mk(u);
+                            out = { token: S.token, user: u, exams: [] };
+                            break;
+                        }
+                        case 'loginAdmin': {
+                            if (!(p.username === 'admin' && p.password === 'admin'))
+                                throw new Error('Username/NIP atau password salah.');
+                            u = { role: 'admin', school: 'SEMUA', nama: 'Guru Demo', username: 'admin', wildcard: true };
+                            S.token = mk(u);
+                            out = { token: S.token, user: u, exams: db.exams, schools: ['SMA NUGRAHA BANDUNG', 'SMA Nusantara'] };
+                            break;
+                        }
+                        case 'getExams': {
+                            u_1 = me();
+                            out = { exams: u_1.role === 'admin' ? adminExams(u_1) : db.exams.filter(function (e) { return e.school === u_1.school && e.status === 'Aktif'; }).map(function (e) { var s = db.sessions.find(function (x) { return x.nomor === u_1.nomor && x.examId === e.id; }); if (s)
+                                    expire(s); return __assign(__assign({}, e), { link: undefined, myStatus: s ? s.status : null }); }) };
+                            break;
+                        }
+                        case 'startExam': {
+                            u_2 = me(), e_23 = db.exams.find(function (x) { return x.id === p.examId; });
+                            if (!e_23 || e_23.status !== 'Aktif')
+                                throw new Error('Ujian sedang tidak aktif.');
+                            s = db.sessions.find(function (x) { return x.nomor === u_2.nomor && x.examId === e_23.id; });
+                            if (!s) {
+                                s = { id: Math.random().toString(36).slice(2, 10), school: u_2.school, nomor: u_2.nomor, nama: u_2.nama, kelas: u_2.kelas, examId: e_23.id, examName: e_23.name, start: now, end: now + e_23.duration * 60000, violations: 0, status: 'Sedang Mengerjakan', last: now, note: 'Mulai' };
+                                db.sessions.push(s);
+                            }
+                            expire(s);
+                            if (s.status === 'Selesai')
+                                throw new Error('Anda sudah menyelesaikan ujian ini.');
+                            s.last = now;
+                            out = { session: st(s), exam: { id: e_23.id, name: e_23.name, school: e_23.school, duration: e_23.duration, max: e_23.max, link: s.status === 'Sedang Mengerjakan' ? e_23.link : undefined } };
+                            break;
+                        }
+                        case 'heartbeat': {
+                            s_1 = sess(p.sessionId);
+                            s_1.last = now;
+                            out = { session: st(s_1), link: s_1.status === 'Sedang Mengerjakan' && p.wantLink ? db.exams.find(function (e) { return e.id === s_1.examId; }).link : undefined };
+                            break;
+                        }
+                        case 'logViolation': {
+                            s_2 = sess(p.sessionId), e = db.exams.find(function (x) { return x.id === s_2.examId; });
+                            if (s_2.status === 'Sedang Mengerjakan') {
+                                s_2.violations++;
+                                db.logs.push({ time: now, sessionId: s_2.id, nomor: s_2.nomor, nama: s_2.nama, type: p.type, detail: p.detail, n: s_2.violations });
+                                if (s_2.violations >= e.max) {
+                                    s_2.status = 'Terkunci';
+                                    s_2.note = 'Terkunci otomatis: melebihi batas pelanggaran';
+                                }
+                            }
+                            out = { session: st(s_2) };
+                            break;
+                        }
+                        case 'finishExam': {
+                            s = sess(p.sessionId);
+                            s.status = 'Selesai';
+                            s.note = p.reason === 'timeout' ? 'Waktu habis' : 'Selesai oleh siswa';
+                            out = { session: st(s) };
+                            break;
+                        }
+                        case 'saveExam': {
+                            me();
+                            e = p.exam;
+                            if (!e.school || !e.name)
+                                throw new Error('Nama sekolah dan nama ujian wajib diisi.');
+                            if (!/^(https:\/\/docs\.google\.com\/forms\/|data:)/i.test((e.link.match(/src=["']([^"']+)["']/i) || [0, e.link])[1]))
+                                throw new Error('Link harus berupa Google Form (https://docs.google.com/forms/...).');
+                            row_1 = { id: e.id || 'UJ-' + Date.now().toString(36).toUpperCase(), school: e.school, name: e.name, link: (e.link.match(/src=["']([^"']+)["']/i) || [0, e.link])[1], max: +e.max || 3, duration: +e.duration || 60, status: e.status };
+                            i = db.exams.findIndex(function (x) { return x.id === row_1.id; });
+                            i > -1 ? db.exams[i] = row_1 : db.exams.push(row_1);
+                            out = { id: row_1.id, exams: db.exams };
+                            break;
+                        }
+                        case 'deleteExam':
+                            db.exams = db.exams.filter(function (e) { return e.id !== p.id; });
+                            out = { exams: db.exams };
+                            break;
+                        case 'getMonitor': {
+                            db.sessions.forEach(expire);
+                            out = { serverNow: now, sessions: db.sessions.filter(function (s) { return !p.examId || s.examId === p.examId; }).map(function (s) { return (__assign(__assign({}, s), { online: s.status === 'Sedang Mengerjakan' && now - s.last < 60000 })); }).reverse() };
+                            break;
+                        }
+                        case 'resetSession': {
+                            extra_1 = Math.max(0, +p.extraMinutes || 0), reset_1 = p.resetViolations !== false;
+                            unlockOne_1 = function (s) {
+                                var ne = Math.max(s.end, now) + extra_1 * 60000;
+                                if (ne - now < 30000)
+                                    throw new Error('Waktu ujian ' + s.nama + ' sudah habis. Isi "Tambah waktu" minimal 1 menit.');
+                                var mx = (db.exams.find(function (e) { return e.id === s.examId; }) || {}).max || 3;
+                                s.status = 'Sedang Mengerjakan';
+                                s.violations = reset_1 ? 0 : Math.max(0, mx - 1);
+                                s.end = ne;
+                                s.last = now;
+                                s.note = 'Dibuka proktor';
+                            };
+                            if (p.op === 'unlockAll') {
+                                ok_1 = 0, sk_1 = 0;
+                                db.sessions.forEach(function (s) { if (s.status !== 'Terkunci' || (p.examId && s.examId !== p.examId))
+                                    return; try {
+                                    unlockOne_1(s);
+                                    ok_1++;
+                                }
+                                catch (e) {
+                                    sk_1++;
+                                } });
+                                out = { unlocked: ok_1, skipped: sk_1 };
+                                break;
+                            }
+                            s = sess(p.sessionId);
+                            if (p.op === 'unlock')
+                                unlockOne_1(s);
+                            else if (p.op === 'lock') {
+                                s.status = 'Terkunci';
+                                s.note = 'Dikunci proktor';
+                            }
+                            else {
+                                s.status = 'Selesai';
+                                s.note = 'Diselesaikan proktor';
+                            }
+                            out = { ok: true };
+                            break;
+                        }
+                        case 'getLogs':
+                            out = { logs: db.logs.filter(function (l) { return !p.sessionId || l.sessionId === p.sessionId; }).slice().reverse() };
+                            break;
+                        case 'deleteSession': {
+                            var beforeS = db.sessions.length;
+                            if (p.op === 'deleteAll') {
+                                db.sessions = db.sessions.filter(function (s) { return p.examId && s.examId !== p.examId; });
+                            } else {
+                                db.sessions = db.sessions.filter(function (s) { return s.id !== p.sessionId; });
+                            }
+                            out = { deleted: beforeS - db.sessions.length, skipped: 0 };
+                            break;
+                        }
+                        case 'deleteLogs': {
+                            var beforeL = db.logs.length;
+                            if (p.op === 'deleteAll') {
+                                db.logs = db.logs.filter(function (l) { return p.sessionId && l.sessionId !== p.sessionId; });
+                            } else {
+                                var idxL = db.logs.findIndex(function (l) { return l.sessionId === p.sessionId && l.time === p.time && String(l.n) === String(p.n); });
+                                if (idxL > -1) db.logs.splice(idxL, 1);
+                            }
+                            out = { deleted: beforeL - db.logs.length, skipped: 0 };
+                            break;
+                        }
+                        default: throw new Error('Aksi tidak dikenal.');
+                    }
+                    save();
+                    return [2, out];
+            }
+        });
+    });
+}
+(function boot() {
+    return __awaiter(this, void 0, void 0, function () {
+        var a, ex_1;
+        var _this = this;
+        return __generator(this, function (_a) {
+            try {
+                a = JSON.parse(sessionStorage.getItem('cbt_auth') || 'null');
+                if (a && a.token) {
+                    S.token = a.token;
+                    S.user = a.user;
+                    S.role = a.role;
+                }
+            }
+            catch (e) { }
+            if (S.role === 'admin')
+                return [2, go('admin')];
+            if (S.role === 'siswa') {
+                ex_1 = sessionStorage.getItem('cbt_exam');
+                if (ex_1) {
+                    app.innerHTML = "<div class=\"grid min-h-screen place-items-center p-6 text-center\"><div class=\"glass glow enter max-w-md rounded-3xl p-8\"><div class=\"mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-amber-500/15 text-amber-300\">".concat(ic('rotate-cw', 'w-7 h-7'), "</div>\n        <h2 class=\"text-xl font-bold text-white\">Ujian sedang berlangsung</h2><p class=\"mt-2 text-sm text-slate-400\">Halaman dimuat ulang. Hal ini dicatat sebagai pelanggaran. Tekan lanjutkan untuk kembali ke ujian.</p>\n        <button id=\"cont\" class=\"btn btn-primary mt-6\">").concat(ic('play', 'w-4 h-4'), " Lanjutkan ujian</button></div></div>");
+                    icons();
+                    $('#cont').onclick = function () { return __awaiter(_this, void 0, void 0, function () { var e_24; return __generator(this, function (_a) {
+                        switch (_a.label) {
+                            case 0:
+                                _a.trys.push([0, 2, , 3]);
+                                return [4, reqFS()];
+                            case 1:
+                                _a.sent();
+                                return [3, 3];
+                            case 2:
+                                e_24 = _a.sent();
+                                return [3, 3];
+                            case 3:
+                                beginExam(ex_1, true);
+                                return [2];
+                        }
+                    }); }); };
+                    return [2];
+                }
+                return [2, go('siswaDash')];
+            }
+            go('gate');
+            return [2];
+        });
+    });
+})();
+window.addEventListener('online', function () { flushOutbox().catch(function () { }); });
+setInterval(function () { if (outboxList().length)
+    flushOutbox().catch(function () { }); }, 15000);
+setTimeout(function () { if (outboxList().length)
+    flushOutbox().catch(function () { }); }, 4000);
+
+</script>
+<script>
+/* Jika aplikasi gagal tampil di peramban lama, tampilkan pesan yang jelas (bukan layar kosong) */
+(function(){
+  var errs=[];
+  window.addEventListener('error',function(e){try{errs.push((e&&e.message)||'error')}catch(x){}},true);
+  window.addEventListener('unhandledrejection',function(e){try{errs.push(String(e&&e.reason&&e.reason.message||e.reason||'promise'))}catch(x){}});
+  setTimeout(function(){
+    var a=document.getElementById('app'); if(!a||a.innerHTML.replace(/\s/g,'').length>20)return;
+    var m=/Chrome\/(\d+)/.exec(navigator.userAgent),v=m?m[1]:'?';
+    var d=document.createElement('div');
+    d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:#0B1324;color:#E6EBF5;font-family:sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';
+    d.innerHTML='<div style="max-width:420px"><h2 style="margin:0 0 10px">Portal belum bisa dibuka</h2><p style="line-height:1.5">Peramban ini (Chrome '+v+') gagal memuat aplikasi. Coba: <b>muat ulang</b>, periksa koneksi internet, atau perbarui Chrome / WebView lewat Play Store. Jika tetap gagal, gunakan peramban lain (Firefox/Edge) atau hubungi proktor.</p><p style="opacity:.6;font-size:12px;word-break:break-word">'+(errs[0]||'').replace(/</g,'&lt;').slice(0,160)+'</p><button onclick="location.reload()" style="margin-top:8px;padding:10px 18px;border:0;border-radius:10px;background:#4F46E5;color:#fff;font-weight:700">Muat ulang</button></div>';
+    document.body.appendChild(d);
+  },5000);
+})();
+</script>
+
+</body>
+</html>
